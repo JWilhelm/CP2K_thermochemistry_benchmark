@@ -1,0 +1,1944 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-23 01:52:05.254
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               4192295
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   a959cb8435
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-23 01:28:30
+ CP2K| Program compiled on                                                login4
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/.../build
+ CP2K| Program executable     /scratch/.../build/bin/cp2k.psmp
+ CP2K| Data directory path    /scratch/.../data
+ CP2K| Input file name                               vib_eps_symmetry_1.0E-3.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        vib
+ GLOBAL| Run type                                           VIBRATIONAL_ANALYSIS
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             293415476     293415476     293415980     293415728
+ MEMORY| Buffers                   580           580           580           580
+ MEMORY| Cached               62672664      62672664      62672664      62672664
+ MEMORY| Slab                 39720756      39720756      39720756      39720756
+ MEMORY| SReclaimable         33747844      33747844      33747844      33747844
+ MEMORY| MemLikelyFree       379647208     379647208     379647712     379647460
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+ CELL| Volume [angstrom^3]:                                          3375.000000
+ CELL| Vector a [angstrom]:      15.000     0.000     0.000   |a| =    15.000000
+ CELL| Vector b [angstrom]:       0.000    15.000     0.000   |b| =    15.000000
+ CELL| Vector c [angstrom]:       0.000     0.000    15.000   |c| =    15.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                          NONE
+
+ CELL_REF| Volume [angstrom^3]:                                      3375.000000
+ CELL_REF| Vector a [angstrom    15.000     0.000     0.000   |a| =    15.000000
+ CELL_REF| Vector b [angstrom     0.000    15.000     0.000   |b| =    15.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000    15.000   |c| =    15.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                      NONE
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+
+                  #####   #####        #          ####### ######   
+                 #     # #     #      #              #    #     #  
+                 #     # #           #    ##   ##    #    #     #  
+                 #     #  #####     #      ## ##     #    ######   
+                 #   # #       #   #        ###      #    #     #  
+                 #    #  #     #  #        ## ##     #    #     #  
+                  #### #  #####  #        ##   ##    #    ######   
+
+                                   GFN1-xTB 
+                                 Version 1.1                       
+                            J. Hutter and A. Hehn                  
+
+
+ xTB| Parameter file                                             xTB1_parameters
+ xTB| Basis expansion STO-NG                                                   6
+ xTB| Basis expansion STO-NG for Hydrogen                                      4
+ xTB| Repulsive pair potential accuracy                               0.1000E-09
+ xTB| Repulsive enhancement factor                                      0.000000
+ xTB| Halogen interaction potential                                            T
+ xTB| Halogen interaction potential cutoff radius                         20.000
+ xTB| Nonbonded interactions                                                   F
+ xTB| vdW potential type:                                              DFTD3(BJ)
+ xTB| D3 Dispersion: Parameter                                         dftd3.dat
+ xTB| Huckel constants ks kp kd                        1.850     2.250     2.000
+ xTB| Huckel constants ksp k2sh                                  2.080     2.850
+ xTB| Mataga-Nishimoto exponent                                            2.000
+ xTB| Repulsion potential exponent                                         1.500
+ xTB| Coordination number scaling kcn(s) kcn(p) kc     0.006    -0.003    -0.005
+ xTB| Electronegativity scaling                                           -0.007
+ xTB| Halogen potential scaling kxr kx2                          1.300     0.440
+ xTB| SCC mixer:                                                       AUTO
+ xTB| tblite accuracy:                                                 1.000E+00
+ xTB| tblite SCC mixer damping:                                            0.400
+ xTB| tblite SCC mixer iterations:                                           250
+ xTB| tblite SCC mixer memory:                                               250
+ xTB| tblite SCC mixer solver:                                         GVD
+ xTB| tblite SCC mixer omega0:                                         1.000E-02
+ xTB| tblite SCC mixer min weight:                                     1.000E+00
+ xTB| tblite SCC mixer max weight:                                     1.000E+05
+ xTB| tblite SCC mixer weight factor:                                  1.000E-02
+
+
+ vdW POTENTIAL|                                                   Pair Potential
+ vdW POTENTIAL|          DFT-D3 (Version 3.1)
+ vdW POTENTIAL|          Potential Form: S. Grimme et al, JCP 132: 154104 (2010)
+ vdW POTENTIAL|          BJ Damping: S. Grimme et al, JCC 32: 1456 (2011)
+ vdW POTENTIAL|          Cutoff Radius [Bohr]:                             15.00
+ vdW POTENTIAL|          s6 Scaling Factor:                               1.0000
+ vdW POTENTIAL|          a1 Damping Factor:                               0.6300
+ vdW POTENTIAL|          s8 Scaling Factor:                               2.4000
+ vdW POTENTIAL|          a2 Damping Factor:                               5.0000
+ vdW POTENTIAL|          Cutoff for CN calculation:                   0.1000E-05
+
+
+ ATOMIC KIND INFORMATION
+
+  1. Atomic kind: C                                     Number of atoms:       3
+
+     Orbital Basis Set                                             Carbon_STO-6G
+
+       Number of orbital shell sets:                                           2
+       Number of orbital shells:                                               2
+       Number of primitive Cartesian functions:                               12
+       Number of Cartesian basis functions:                                    4
+       Number of spherical basis functions:                                    4
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    1s              106.389717      -0.098009
+                                                        19.510792      -0.136761
+                                                         5.482954      -0.131524
+                                                         0.784075       0.198719
+                                                         0.355861       0.184582
+                                                         0.169708       0.032281
+
+                          2       1    2px              19.697346       0.468713
+                                                         5.136667       0.567024
+                                                         1.837949       0.579088
+                                                         0.768298       0.415233
+                                                         0.351318       0.154691
+                                                         0.166091       0.015897
+                          2       1    2py              19.697346       0.468713
+                                                         5.136667       0.567024
+                                                         1.837949       0.579088
+                                                         0.768298       0.415233
+                                                         0.351318       0.154691
+                                                         0.166091       0.015897
+                          2       1    2pz              19.697346       0.468713
+                                                         5.136667       0.567024
+                                                         1.837949       0.579088
+                                                         0.768298       0.415233
+                                                         0.351318       0.154691
+                                                         0.166091       0.015897
+
+     AE Potential information for                                         Carbon
+
+       Description:                                       Bare Coulomb Potential
+                                                             Valence charge only
+
+       Gaussian exponent of the core charge distribution:               3.373250
+       Electronic configuration (s p d ...):                       2   2   0   0
+
+  2. Atomic kind: H                                     Number of atoms:       6
+
+     Orbital Basis Set                                           Hydrogen_STO-4G
+
+       Number of orbital shell sets:                                           2
+       Number of orbital shells:                                               2
+       Number of primitive Cartesian functions:                               16
+       Number of Cartesian basis functions:                                    2
+       Number of spherical basis functions:                                    2
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    1s                7.611997       0.185361
+                                                         1.392902       0.237717
+                                                         0.386963       0.186322
+                                                         0.128430       0.044590
+                                                        46.145948       0.000000
+                                                         7.946714       0.000000
+                                                         0.638552       0.000000
+                                                         0.243368       0.000000
+
+                          2       1    1s                7.611997      -0.978537
+                                                         1.392902      -1.254927
+                                                         0.386963      -0.983610
+                                                         0.128430      -0.235393
+                                                        46.145948      -0.812513
+                                                         7.946714      -0.991779
+                                                         0.638552       1.588063
+                                                         0.243368       0.632918
+
+     AE Potential information for                                       Hydrogen
+
+       Description:                                       Bare Coulomb Potential
+                                                              Full atomic charge
+
+       Gaussian exponent of the core charge distribution:              12.500000
+       Electronic configuration (s p d ...):                       1   0   0   0
+
+
+ MOLECULE KIND INFORMATION
+
+
+ All atoms are their own molecule, skipping detailed information
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          9
+                             - Shell sets:                                    18
+                             - Shells:                                        18
+                             - Primitive Cartesian functions:                132
+                             - Cartesian basis functions:                     24
+                             - Spherical basis functions:                     24
+
+  Maximum angular momentum of the orbital basis functions:                     1
+
+
+ MODULE QUICKSTEP: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 C     6      0.863698      0.000000      0.000000   4.0000  12.0107
+      2    1 C     6     -0.431849      0.747985     -0.000000   4.0000  12.0107
+      3    1 C     6     -0.431849     -0.747985      0.000000   4.0000  12.0107
+      4    2 H     1      1.452999     -0.000000      0.909392   1.0000   1.0079
+      5    2 H     1      1.452999     -0.000000     -0.909392   1.0000   1.0079
+      6    2 H     1     -0.726499      1.258334      0.909392   1.0000   1.0079
+      7    2 H     1     -0.726499      1.258334     -0.909392   1.0000   1.0079
+      8    2 H     1     -0.726499     -1.258334      0.909392   1.0000   1.0079
+      9    2 H     1     -0.726499     -1.258334     -0.909392   1.0000   1.0079
+
+
+
+ SCF PARAMETERS         Density guess:                                     MOPAC
+                        --------------------------------------------------------
+                        max_scf:                                              30
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-09
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        Outer loop SCF in use 
+                        No variables optimised in outer loop
+                        eps_scf                                         1.00E-09
+                        max_scf                                               10
+                        No outer loop optimization
+                        step_size                                       5.00E-01
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Grid distributed over                                     2 processors
+ PW_GRID| Real space group dimensions                                     2    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                      1.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -7       7                Points:          15
+ PW_GRID|   Bounds   2             -7       7                Points:          15
+ PW_GRID|   Bounds   3             -7       7                Points:          15
+ PW_GRID| Volume element (a.u.^3)   6.748         Volume (a.u.^3)     22775.6292
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                             1687.5        1695        1680
+ PW_GRID|   G-Rays                                 112.5         113         112
+ PW_GRID|   Real Space Points                     1687.5        1800        1575
+
+ POISSON| Solver                                                        PERIODIC
+ POISSON| Periodicity                                                        XYZ
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1             -7       7                Points:          15
+ RS_GRID|   Bounds   2             -7       7                Points:          15
+ RS_GRID|   Bounds   3             -7       7                Points:          15
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **  #  #   #    #                  #     #                      ##           **
+ **  #  #        ###   # ##   ###  ####         ##   # #    ###   #           **
+ **  #  #   #    #  #  ##    #  #   #     #    #  #  ## #  #  #   #           **
+ **   ##    #    #  #  #     # ##   #     #    #  #  #  #  # ##   #           **
+ **   ##    #    ###   #      # #    ##   #     ##   #  #   # #  ###          **
+ **                                                                           **
+ **   ##               ##                 #                                   **
+ **  #  #  # #    ###   #    #  #   ###         ###                           **
+ **  #  #  ## #  #  #   #    #  #  ##     #    ##                             **
+ **  ####  #  #  # ##   #     ###    ##   #      ##  N. Replicas:           2 **
+ **  #  #  #  #   # #  ###      #  ###    #    ###   N. Procs/Rep:          1 **
+ **                           ##                                              **
+ **                                       T. Laino  and F. Schiffmann         **
+ **                                       2008 - 2015                         **
+ *******************************************************************************
+ *******************************************************************************
+
+ REPLICA| layout of the replica grid, number of groups                         2
+ REPLICA| layout of the replica grid, size of each group                       1
+ REPLICA| MPI process to grid (group,rank) correspondence:
+  (   0 :    0,   0)  (   1 :    1,   0)
+
+ VIB| Vibrational Analysis Info
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    1  coordinate: X + DX
+ VIB|                                     Total energy:          -9.551233728072
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000663422     -0.000000000      0.000000000           
+ VIB|      C                       0.000197073     -0.000111884     -0.000000000           
+ VIB|      C                       0.000197073      0.000111884     -0.000000000           
+ VIB|      H                       0.000116793      0.000000000      0.000120761           
+ VIB|      H                       0.000116793      0.000000000     -0.000120761           
+ VIB|      H                       0.000008922     -0.000002410     -0.000000247           
+ VIB|      H                       0.000008922     -0.000002410      0.000000247           
+ VIB|      H                       0.000008922      0.000002410     -0.000000247           
+ VIB|      H                       0.000008922      0.000002410      0.000000247           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    1  coordinate: Y + DY
+ VIB|                                     Total energy:          -9.551233939371
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000288     -0.000240978      0.000000000           
+ VIB|      C                      -0.000091005      0.000080148     -0.000000000           
+ VIB|      C                       0.000090818      0.000080127     -0.000000000           
+ VIB|      H                      -0.000000044      0.000031423     -0.000000052           
+ VIB|      H                      -0.000000044      0.000031423      0.000000052           
+ VIB|      H                      -0.000012521      0.000004463      0.000000445           
+ VIB|      H                      -0.000012521      0.000004463     -0.000000445           
+ VIB|      H                       0.000012514      0.000004465     -0.000000445           
+ VIB|      H                       0.000012514      0.000004465      0.000000445           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    1  coordinate: Z + DZ
+ VIB|                                     Total energy:          -9.551233759525
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000550     -0.000000000     -0.000600670           
+ VIB|      C                       0.000000021     -0.000000018      0.000060386           
+ VIB|      C                       0.000000021      0.000000018      0.000060386           
+ VIB|      H                       0.000119937      0.000000000      0.000240575           
+ VIB|      H                      -0.000119419      0.000000000      0.000240016           
+ VIB|      H                      -0.000024695      0.000001249     -0.000000174           
+ VIB|      H                       0.000024690     -0.000001244     -0.000000172           
+ VIB|      H                      -0.000024695     -0.000001249     -0.000000174           
+ VIB|      H                       0.000024690      0.000001244     -0.000000172           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    2  coordinate: X + DX
+ VIB|                                     Total energy:          -9.551233886380
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000197560     -0.000091097     -0.000000000           
+ VIB|      C                      -0.000347085      0.000183285      0.000000000           
+ VIB|      C                       0.000021559     -0.000010534     -0.000000000           
+ VIB|      H                       0.000012052     -0.000010723      0.000000511           
+ VIB|      H                       0.000012052     -0.000010723     -0.000000511           
+ VIB|      H                       0.000052814     -0.000036959     -0.000060317           
+ VIB|      H                       0.000052814     -0.000036959      0.000060317           
+ VIB|      H                      -0.000000883      0.000006856     -0.000000262           
+ VIB|      H                      -0.000000883      0.000006856      0.000000262           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    2  coordinate: Y + DY
+ VIB|                                     Total energy:          -9.551233780944
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000111975      0.000080118     -0.000000000           
+ VIB|      C                       0.000183131     -0.000557670      0.000000000           
+ VIB|      C                       0.000010575      0.000255495      0.000000000           
+ VIB|      H                      -0.000000614      0.000001346      0.000000008           
+ VIB|      H                      -0.000000614      0.000001346     -0.000000008           
+ VIB|      H                      -0.000036999      0.000095416      0.000104554           
+ VIB|      H                      -0.000036999      0.000095416     -0.000104554           
+ VIB|      H                      -0.000003252      0.000014266     -0.000000435           
+ VIB|      H                      -0.000003252      0.000014266      0.000000435           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    2  coordinate: Z + DZ
+ VIB|                                     Total energy:          -9.551233759525
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000026      0.000000009      0.000060386           
+ VIB|      C                       0.000000275     -0.000000476     -0.000600670           
+ VIB|      C                       0.000000005      0.000000027      0.000060386           
+ VIB|      H                       0.000013429     -0.000020762     -0.000000174           
+ VIB|      H                      -0.000013422      0.000020760     -0.000000172           
+ VIB|      H                      -0.000059969      0.000103868      0.000240575           
+ VIB|      H                       0.000059710     -0.000103420      0.000240016           
+ VIB|      H                       0.000011266     -0.000022011     -0.000000174           
+ VIB|      H                      -0.000011267      0.000022004     -0.000000172           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    3  coordinate: X + DX
+ VIB|                                     Total energy:          -9.551233886380
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000197560      0.000091096      0.000000000           
+ VIB|      C                       0.000021559      0.000010534     -0.000000000           
+ VIB|      C                      -0.000347086     -0.000183284     -0.000000000           
+ VIB|      H                       0.000012052      0.000010723      0.000000511           
+ VIB|      H                       0.000012052      0.000010723     -0.000000511           
+ VIB|      H                      -0.000000883     -0.000006856     -0.000000262           
+ VIB|      H                      -0.000000883     -0.000006856      0.000000262           
+ VIB|      H                       0.000052814      0.000036959     -0.000060317           
+ VIB|      H                       0.000052814      0.000036959      0.000060317           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    3  coordinate: Y + DY
+ VIB|                                     Total energy:          -9.551233780620
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000112113      0.000080157     -0.000000000           
+ VIB|      C                      -0.000010558      0.000256309      0.000000000           
+ VIB|      C                      -0.000183114     -0.000558642     -0.000000000           
+ VIB|      H                       0.000000611      0.000001346     -0.000000009           
+ VIB|      H                       0.000000611      0.000001346      0.000000009           
+ VIB|      H                       0.000003252      0.000014287      0.000000438           
+ VIB|      H                       0.000003252      0.000014287     -0.000000438           
+ VIB|      H                       0.000036917      0.000095455     -0.000104375           
+ VIB|      H                       0.000036917      0.000095455      0.000104375           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    3  coordinate: Z + DZ
+ VIB|                                     Total energy:          -9.551233759525
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000026     -0.000000009      0.000060386           
+ VIB|      C                       0.000000005     -0.000000027      0.000060386           
+ VIB|      C                       0.000000275      0.000000476     -0.000600670           
+ VIB|      H                       0.000013429      0.000020762     -0.000000174           
+ VIB|      H                      -0.000013422     -0.000020760     -0.000000172           
+ VIB|      H                       0.000011266      0.000022011     -0.000000174           
+ VIB|      H                      -0.000011267     -0.000022004     -0.000000172           
+ VIB|      H                      -0.000059969     -0.000103869      0.000240575           
+ VIB|      H                       0.000059710      0.000103420      0.000240016           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    4  coordinate: X + DX
+ VIB|                                     Total energy:          -9.551233992549
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000116757      0.000000000      0.000119552           
+ VIB|      C                       0.000012041     -0.000000610      0.000013421           
+ VIB|      C                       0.000012041      0.000000610      0.000013421           
+ VIB|      H                      -0.000134612     -0.000000000     -0.000134320           
+ VIB|      H                      -0.000007983      0.000000000     -0.000012694           
+ VIB|      H                      -0.000001571     -0.000000276      0.000000218           
+ VIB|      H                       0.000002449      0.000000813      0.000000092           
+ VIB|      H                      -0.000001571      0.000000276      0.000000218           
+ VIB|      H                       0.000002449     -0.000000813      0.000000092           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    4  coordinate: Y + DY
+ VIB|                                     Total energy:          -9.551234042712
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000045      0.000031423      0.000000060           
+ VIB|      C                      -0.000010723      0.000001344     -0.000020762           
+ VIB|      C                       0.000010711      0.000001349      0.000020760           
+ VIB|      H                      -0.000000034     -0.000034295     -0.000000058           
+ VIB|      H                      -0.000000001      0.000000725      0.000000000           
+ VIB|      H                       0.000002349     -0.000000375     -0.000000261           
+ VIB|      H                      -0.000004880      0.000000101     -0.000000398           
+ VIB|      H                      -0.000002348     -0.000000375      0.000000259           
+ VIB|      H                       0.000004880      0.000000102      0.000000399           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    4  coordinate: Z + DZ
+ VIB|                                     Total energy:          -9.551233930838
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000120374     -0.000000000      0.000240014           
+ VIB|      C                       0.000000510      0.000000008     -0.000000172           
+ VIB|      C                       0.000000510     -0.000000008     -0.000000172           
+ VIB|      H                      -0.000134200      0.000000000     -0.000257945           
+ VIB|      H                       0.000012693      0.000000000      0.000020945           
+ VIB|      H                      -0.000000335      0.000000060     -0.000000832           
+ VIB|      H                       0.000000391      0.000000120     -0.000000503           
+ VIB|      H                      -0.000000335     -0.000000060     -0.000000832           
+ VIB|      H                       0.000000391     -0.000000120     -0.000000503           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    5  coordinate: X + DX
+ VIB|                                     Total energy:          -9.551233992549
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000116757     -0.000000000     -0.000119552           
+ VIB|      C                       0.000012041     -0.000000610     -0.000013421           
+ VIB|      C                       0.000012041      0.000000611     -0.000013421           
+ VIB|      H                      -0.000007983     -0.000000000      0.000012694           
+ VIB|      H                      -0.000134612      0.000000000      0.000134320           
+ VIB|      H                       0.000002449      0.000000813     -0.000000092           
+ VIB|      H                      -0.000001571     -0.000000276     -0.000000218           
+ VIB|      H                       0.000002449     -0.000000813     -0.000000092           
+ VIB|      H                      -0.000001571      0.000000276     -0.000000218           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    5  coordinate: Y + DY
+ VIB|                                     Total energy:          -9.551234042712
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000045      0.000031423     -0.000000060           
+ VIB|      C                      -0.000010723      0.000001344      0.000020762           
+ VIB|      C                       0.000010711      0.000001349     -0.000020760           
+ VIB|      H                      -0.000000001      0.000000726     -0.000000000           
+ VIB|      H                      -0.000000034     -0.000034295      0.000000058           
+ VIB|      H                      -0.000004879      0.000000101      0.000000398           
+ VIB|      H                       0.000002349     -0.000000375      0.000000261           
+ VIB|      H                       0.000004880      0.000000102     -0.000000399           
+ VIB|      H                      -0.000002348     -0.000000375     -0.000000259           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    5  coordinate: Z + DZ
+ VIB|                                     Total energy:          -9.551233930645
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000120877     -0.000000000      0.000240576           
+ VIB|      C                      -0.000000508     -0.000000009     -0.000000174           
+ VIB|      C                      -0.000000508      0.000000009     -0.000000174           
+ VIB|      H                      -0.000012703      0.000000000      0.000020968           
+ VIB|      H                       0.000134706     -0.000000000     -0.000258528           
+ VIB|      H                      -0.000000390     -0.000000120     -0.000000504           
+ VIB|      H                       0.000000335     -0.000000060     -0.000000830           
+ VIB|      H                      -0.000000390      0.000000120     -0.000000504           
+ VIB|      H                       0.000000335      0.000000060     -0.000000830           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    6  coordinate: X + DX
+ VIB|                                     Total energy:          -9.551234030181
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000008932     -0.000012527     -0.000024698           
+ VIB|      C                       0.000052716     -0.000036949     -0.000059826           
+ VIB|      C                      -0.000000883      0.000003253      0.000011268           
+ VIB|      H                      -0.000001571      0.000002349     -0.000000336           
+ VIB|      H                       0.000002450     -0.000004880     -0.000000390           
+ VIB|      H                      -0.000059345      0.000043447      0.000067216           
+ VIB|      H                      -0.000001450      0.000003772      0.000006350           
+ VIB|      H                       0.000000224     -0.000001312      0.000000115           
+ VIB|      H                      -0.000001072      0.000002847      0.000000300           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    6  coordinate: Y + DY
+ VIB|                                     Total energy:          -9.551234005082
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000002413      0.000004464      0.000001246           
+ VIB|      C                      -0.000036928      0.000095453      0.000103564           
+ VIB|      C                      -0.000006850      0.000014267      0.000022000           
+ VIB|      H                      -0.000000276     -0.000000374      0.000000059           
+ VIB|      H                       0.000000813      0.000000102     -0.000000119           
+ VIB|      H                       0.000043419     -0.000109557     -0.000116354           
+ VIB|      H                       0.000003769     -0.000005807     -0.000010994           
+ VIB|      H                       0.000001312     -0.000002169      0.000000319           
+ VIB|      H                      -0.000002846      0.000003623      0.000000279           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    6  coordinate: Z + DZ
+ VIB|                                     Total energy:          -9.551233930838
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000248      0.000000446     -0.000000172           
+ VIB|      C                      -0.000060187      0.000104247      0.000240014           
+ VIB|      C                      -0.000000262      0.000000438     -0.000000172           
+ VIB|      H                       0.000000219     -0.000000260     -0.000000832           
+ VIB|      H                      -0.000000091      0.000000398     -0.000000503           
+ VIB|      H                       0.000067100     -0.000116220     -0.000257945           
+ VIB|      H                      -0.000006346      0.000010992      0.000020945           
+ VIB|      H                       0.000000116     -0.000000320     -0.000000832           
+ VIB|      H                      -0.000000299      0.000000278     -0.000000503           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    7  coordinate: X + DX
+ VIB|                                     Total energy:          -9.551234030181
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000008932     -0.000012527      0.000024697           
+ VIB|      C                       0.000052716     -0.000036949      0.000059826           
+ VIB|      C                      -0.000000883      0.000003253     -0.000011268           
+ VIB|      H                       0.000002450     -0.000004880      0.000000390           
+ VIB|      H                      -0.000001571      0.000002349      0.000000336           
+ VIB|      H                      -0.000001450      0.000003772     -0.000006350           
+ VIB|      H                      -0.000059345      0.000043447     -0.000067216           
+ VIB|      H                      -0.000001072      0.000002847     -0.000000300           
+ VIB|      H                       0.000000224     -0.000001312     -0.000000115           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    7  coordinate: Y + DY
+ VIB|                                     Total energy:          -9.551234005082
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000002413      0.000004465     -0.000001246           
+ VIB|      C                      -0.000036928      0.000095452     -0.000103565           
+ VIB|      C                      -0.000006850      0.000014267     -0.000022000           
+ VIB|      H                       0.000000813      0.000000102      0.000000119           
+ VIB|      H                      -0.000000276     -0.000000375     -0.000000059           
+ VIB|      H                       0.000003769     -0.000005807      0.000010993           
+ VIB|      H                       0.000043418     -0.000109557      0.000116354           
+ VIB|      H                      -0.000002846      0.000003623     -0.000000279           
+ VIB|      H                       0.000001312     -0.000002169     -0.000000319           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    7  coordinate: Z + DZ
+ VIB|                                     Total energy:          -9.551233930645
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000246     -0.000000444     -0.000000174           
+ VIB|      C                       0.000060438     -0.000104682      0.000240576           
+ VIB|      C                       0.000000261     -0.000000435     -0.000000174           
+ VIB|      H                       0.000000092     -0.000000398     -0.000000504           
+ VIB|      H                      -0.000000219      0.000000260     -0.000000830           
+ VIB|      H                       0.000006351     -0.000011001      0.000020968           
+ VIB|      H                      -0.000067353      0.000116659     -0.000258528           
+ VIB|      H                       0.000000299     -0.000000278     -0.000000504           
+ VIB|      H                      -0.000000115      0.000000320     -0.000000830           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    8  coordinate: X + DX
+ VIB|                                     Total energy:          -9.551234030181
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000008932      0.000012526     -0.000024697           
+ VIB|      C                      -0.000000883     -0.000003254      0.000011268           
+ VIB|      C                       0.000052716      0.000036949     -0.000059826           
+ VIB|      H                      -0.000001571     -0.000002349     -0.000000336           
+ VIB|      H                       0.000002450      0.000004880     -0.000000390           
+ VIB|      H                       0.000000224      0.000001312      0.000000115           
+ VIB|      H                      -0.000001072     -0.000002847      0.000000300           
+ VIB|      H                      -0.000059345     -0.000043447      0.000067216           
+ VIB|      H                      -0.000001450     -0.000003772      0.000006350           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    8  coordinate: Y + DY
+ VIB|                                     Total energy:          -9.551234005086
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000002412      0.000004464     -0.000001247           
+ VIB|      C                       0.000006856      0.000014285     -0.000022015           
+ VIB|      C                       0.000036988      0.000095419     -0.000103724           
+ VIB|      H                       0.000000276     -0.000000374     -0.000000061           
+ VIB|      H                      -0.000000813      0.000000102      0.000000120           
+ VIB|      H                      -0.000001312     -0.000002170     -0.000000321           
+ VIB|      H                       0.000002846      0.000003624     -0.000000278           
+ VIB|      H                      -0.000043480     -0.000109545      0.000116525           
+ VIB|      H                      -0.000003773     -0.000005805      0.000011000           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    8  coordinate: Z + DZ
+ VIB|                                     Total energy:          -9.551233930838
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000248     -0.000000446     -0.000000172           
+ VIB|      C                      -0.000000262     -0.000000438     -0.000000172           
+ VIB|      C                      -0.000060187     -0.000104247      0.000240014           
+ VIB|      H                       0.000000219      0.000000260     -0.000000832           
+ VIB|      H                      -0.000000091     -0.000000398     -0.000000503           
+ VIB|      H                       0.000000116      0.000000320     -0.000000832           
+ VIB|      H                      -0.000000299     -0.000000278     -0.000000503           
+ VIB|      H                       0.000067100      0.000116220     -0.000257945           
+ VIB|      H                      -0.000006346     -0.000010992      0.000020945           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    9  coordinate: X + DX
+ VIB|                                     Total energy:          -9.551234030181
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000008932      0.000012526      0.000024698           
+ VIB|      C                      -0.000000883     -0.000003253     -0.000011268           
+ VIB|      C                       0.000052716      0.000036949      0.000059826           
+ VIB|      H                       0.000002450      0.000004880      0.000000390           
+ VIB|      H                      -0.000001571     -0.000002349      0.000000336           
+ VIB|      H                      -0.000001072     -0.000002847     -0.000000300           
+ VIB|      H                       0.000000224      0.000001312     -0.000000115           
+ VIB|      H                      -0.000001450     -0.000003772     -0.000006350           
+ VIB|      H                      -0.000059345     -0.000043447     -0.000067216           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    9  coordinate: Y + DY
+ VIB|                                     Total energy:          -9.551234005086
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000002412      0.000004464      0.000001247           
+ VIB|      C                       0.000006856      0.000014285      0.000022015           
+ VIB|      C                       0.000036988      0.000095419      0.000103724           
+ VIB|      H                      -0.000000813      0.000000102     -0.000000120           
+ VIB|      H                       0.000000275     -0.000000374      0.000000061           
+ VIB|      H                       0.000002847      0.000003625      0.000000278           
+ VIB|      H                      -0.000001312     -0.000002170      0.000000321           
+ VIB|      H                      -0.000003773     -0.000005805     -0.000011000           
+ VIB|      H                      -0.000043480     -0.000109545     -0.000116525           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    9  coordinate: Z + DZ
+ VIB|                                     Total energy:          -9.551233930645
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000246      0.000000444     -0.000000174           
+ VIB|      C                       0.000000261      0.000000435     -0.000000174           
+ VIB|      C                       0.000060438      0.000104682      0.000240576           
+ VIB|      H                       0.000000092      0.000000398     -0.000000504           
+ VIB|      H                      -0.000000219     -0.000000260     -0.000000830           
+ VIB|      H                       0.000000299      0.000000278     -0.000000504           
+ VIB|      H                      -0.000000115     -0.000000320     -0.000000830           
+ VIB|      H                       0.000006352      0.000011001      0.000020968           
+ VIB|      H                      -0.000067353     -0.000116659     -0.000258528           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    1  coordinate: X - DX
+ VIB|                                     Total energy:          -9.551233727766
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000664341     -0.000000000     -0.000000000           
+ VIB|      C                      -0.000197554      0.000112205     -0.000000000           
+ VIB|      C                      -0.000197554     -0.000112205      0.000000000           
+ VIB|      H                      -0.000116754      0.000000000     -0.000120489           
+ VIB|      H                      -0.000116754      0.000000000      0.000120489           
+ VIB|      H                      -0.000008931      0.000002416      0.000000248           
+ VIB|      H                      -0.000008931      0.000002416     -0.000000248           
+ VIB|      H                      -0.000008931     -0.000002416      0.000000248           
+ VIB|      H                      -0.000008931     -0.000002416     -0.000000248           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    1  coordinate: Y - DY
+ VIB|                                     Total energy:          -9.551233939371
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000288      0.000240979      0.000000000           
+ VIB|      C                       0.000090818     -0.000080127     -0.000000000           
+ VIB|      C                      -0.000091005     -0.000080148     -0.000000000           
+ VIB|      H                      -0.000000044     -0.000031423     -0.000000052           
+ VIB|      H                      -0.000000044     -0.000031423      0.000000052           
+ VIB|      H                       0.000012514     -0.000004465     -0.000000445           
+ VIB|      H                       0.000012514     -0.000004465      0.000000445           
+ VIB|      H                      -0.000012521     -0.000004463      0.000000445           
+ VIB|      H                      -0.000012521     -0.000004464     -0.000000445           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    1  coordinate: Z - DZ
+ VIB|                                     Total energy:          -9.551233759525
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000550     -0.000000000      0.000600670           
+ VIB|      C                       0.000000021     -0.000000018     -0.000060386           
+ VIB|      C                       0.000000021      0.000000018     -0.000060386           
+ VIB|      H                      -0.000119419      0.000000000     -0.000240015           
+ VIB|      H                       0.000119937      0.000000000     -0.000240575           
+ VIB|      H                       0.000024690     -0.000001244      0.000000172           
+ VIB|      H                      -0.000024695      0.000001249      0.000000174           
+ VIB|      H                       0.000024690      0.000001244      0.000000172           
+ VIB|      H                      -0.000024695     -0.000001249      0.000000174           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    2  coordinate: X - DX
+ VIB|                                     Total energy:          -9.551233886635
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000197067      0.000090726     -0.000000000           
+ VIB|      C                       0.000346322     -0.000182961      0.000000000           
+ VIB|      C                      -0.000021539      0.000010599     -0.000000000           
+ VIB|      H                      -0.000012038      0.000010712     -0.000000508           
+ VIB|      H                      -0.000012038      0.000010712      0.000000508           
+ VIB|      H                      -0.000052707      0.000036956      0.000060308           
+ VIB|      H                      -0.000052707      0.000036956     -0.000060308           
+ VIB|      H                       0.000000887     -0.000006850      0.000000261           
+ VIB|      H                       0.000000887     -0.000006850     -0.000000261           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    2  coordinate: Y - DY
+ VIB|                                     Total energy:          -9.551233780620
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000112113     -0.000080156     -0.000000000           
+ VIB|      C                      -0.000183114      0.000558642      0.000000000           
+ VIB|      C                      -0.000010558     -0.000256309      0.000000000           
+ VIB|      H                       0.000000611     -0.000001346     -0.000000009           
+ VIB|      H                       0.000000611     -0.000001346      0.000000009           
+ VIB|      H                       0.000036917     -0.000095455     -0.000104375           
+ VIB|      H                       0.000036917     -0.000095455      0.000104375           
+ VIB|      H                       0.000003252     -0.000014287      0.000000438           
+ VIB|      H                       0.000003252     -0.000014287     -0.000000438           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    2  coordinate: Z - DZ
+ VIB|                                     Total energy:          -9.551233759525
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000026      0.000000009     -0.000060386           
+ VIB|      C                       0.000000275     -0.000000476      0.000600670           
+ VIB|      C                       0.000000005      0.000000027     -0.000060386           
+ VIB|      H                      -0.000013422      0.000020760      0.000000172           
+ VIB|      H                       0.000013429     -0.000020762      0.000000174           
+ VIB|      H                       0.000059710     -0.000103420     -0.000240016           
+ VIB|      H                      -0.000059969      0.000103868     -0.000240575           
+ VIB|      H                      -0.000011267      0.000022004      0.000000172           
+ VIB|      H                       0.000011266     -0.000022011      0.000000174           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    3  coordinate: X - DX
+ VIB|                                     Total energy:          -9.551233886635
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000197068     -0.000090726     -0.000000000           
+ VIB|      C                      -0.000021539     -0.000010599     -0.000000000           
+ VIB|      C                       0.000346322      0.000182961     -0.000000000           
+ VIB|      H                      -0.000012038     -0.000010712     -0.000000508           
+ VIB|      H                      -0.000012038     -0.000010712      0.000000508           
+ VIB|      H                       0.000000887      0.000006850      0.000000261           
+ VIB|      H                       0.000000887      0.000006850     -0.000000261           
+ VIB|      H                      -0.000052707     -0.000036956      0.000060308           
+ VIB|      H                      -0.000052707     -0.000036956     -0.000060308           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    3  coordinate: Y - DY
+ VIB|                                     Total energy:          -9.551233780943
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000111975     -0.000080119      0.000000000           
+ VIB|      C                       0.000010576     -0.000255495      0.000000000           
+ VIB|      C                       0.000183131      0.000557670     -0.000000000           
+ VIB|      H                      -0.000000614     -0.000001346      0.000000008           
+ VIB|      H                      -0.000000614     -0.000001346     -0.000000008           
+ VIB|      H                      -0.000003252     -0.000014266     -0.000000435           
+ VIB|      H                      -0.000003252     -0.000014266      0.000000435           
+ VIB|      H                      -0.000036999     -0.000095416      0.000104554           
+ VIB|      H                      -0.000036999     -0.000095416     -0.000104554           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    3  coordinate: Z - DZ
+ VIB|                                     Total energy:          -9.551233759525
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000026     -0.000000009     -0.000060386           
+ VIB|      C                       0.000000005     -0.000000027     -0.000060386           
+ VIB|      C                       0.000000275      0.000000476      0.000600670           
+ VIB|      H                      -0.000013422     -0.000020760      0.000000172           
+ VIB|      H                       0.000013429      0.000020762      0.000000174           
+ VIB|      H                      -0.000011267     -0.000022004      0.000000172           
+ VIB|      H                       0.000011266      0.000022011      0.000000174           
+ VIB|      H                       0.000059710      0.000103420     -0.000240015           
+ VIB|      H                      -0.000059969     -0.000103869     -0.000240575           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    4  coordinate: X - DX
+ VIB|                                     Total energy:          -9.551233992533
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000116789      0.000000000     -0.000119804           
+ VIB|      C                      -0.000012049      0.000000614     -0.000013431           
+ VIB|      C                      -0.000012049     -0.000000615     -0.000013431           
+ VIB|      H                       0.000134662     -0.000000000      0.000134586           
+ VIB|      H                       0.000007983      0.000000000      0.000012702           
+ VIB|      H                       0.000001572      0.000000276     -0.000000220           
+ VIB|      H                      -0.000002450     -0.000000813     -0.000000091           
+ VIB|      H                       0.000001572     -0.000000276     -0.000000220           
+ VIB|      H                      -0.000002451      0.000000813     -0.000000091           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    4  coordinate: Y - DY
+ VIB|                                     Total energy:          -9.551234042712
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000045     -0.000031423      0.000000060           
+ VIB|      C                       0.000010712     -0.000001349      0.000020760           
+ VIB|      C                      -0.000010723     -0.000001344     -0.000020761           
+ VIB|      H                      -0.000000034      0.000034295     -0.000000058           
+ VIB|      H                      -0.000000001     -0.000000725      0.000000000           
+ VIB|      H                      -0.000002348      0.000000375      0.000000259           
+ VIB|      H                       0.000004880     -0.000000102      0.000000399           
+ VIB|      H                       0.000002349      0.000000375     -0.000000261           
+ VIB|      H                      -0.000004879     -0.000000101     -0.000000398           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    4  coordinate: Z - DZ
+ VIB|                                     Total energy:          -9.551233930645
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000120877      0.000000000     -0.000240576           
+ VIB|      C                      -0.000000508     -0.000000009      0.000000174           
+ VIB|      C                      -0.000000508      0.000000009      0.000000174           
+ VIB|      H                       0.000134706     -0.000000000      0.000258528           
+ VIB|      H                      -0.000012703      0.000000000     -0.000020968           
+ VIB|      H                       0.000000335     -0.000000060      0.000000830           
+ VIB|      H                      -0.000000390     -0.000000120      0.000000504           
+ VIB|      H                       0.000000335      0.000000060      0.000000830           
+ VIB|      H                      -0.000000390      0.000000120      0.000000504           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    5  coordinate: X - DX
+ VIB|                                     Total energy:          -9.551233992533
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000116789      0.000000000      0.000119804           
+ VIB|      C                      -0.000012049      0.000000614      0.000013431           
+ VIB|      C                      -0.000012049     -0.000000614      0.000013431           
+ VIB|      H                       0.000007983     -0.000000000     -0.000012702           
+ VIB|      H                       0.000134662     -0.000000000     -0.000134586           
+ VIB|      H                      -0.000002450     -0.000000813      0.000000091           
+ VIB|      H                       0.000001572      0.000000276      0.000000220           
+ VIB|      H                      -0.000002450      0.000000813      0.000000091           
+ VIB|      H                       0.000001572     -0.000000276      0.000000220           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    5  coordinate: Y - DY
+ VIB|                                     Total energy:          -9.551234042712
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000045     -0.000031423     -0.000000060           
+ VIB|      C                       0.000010712     -0.000001349     -0.000020760           
+ VIB|      C                      -0.000010723     -0.000001344      0.000020762           
+ VIB|      H                      -0.000000001     -0.000000725     -0.000000000           
+ VIB|      H                      -0.000000034      0.000034295      0.000000058           
+ VIB|      H                       0.000004880     -0.000000102     -0.000000399           
+ VIB|      H                      -0.000002348      0.000000374     -0.000000259           
+ VIB|      H                      -0.000004879     -0.000000101      0.000000397           
+ VIB|      H                       0.000002349      0.000000375      0.000000261           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    5  coordinate: Z - DZ
+ VIB|                                     Total energy:          -9.551233930838
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000120374     -0.000000000     -0.000240014           
+ VIB|      C                       0.000000510      0.000000008      0.000000172           
+ VIB|      C                       0.000000511     -0.000000008      0.000000172           
+ VIB|      H                       0.000012693      0.000000000     -0.000020945           
+ VIB|      H                      -0.000134200      0.000000000      0.000257945           
+ VIB|      H                       0.000000391      0.000000120      0.000000503           
+ VIB|      H                      -0.000000335      0.000000060      0.000000832           
+ VIB|      H                       0.000000391     -0.000000120      0.000000503           
+ VIB|      H                      -0.000000335     -0.000000060      0.000000832           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    6  coordinate: X - DX
+ VIB|                                     Total energy:          -9.551234030158
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000008922      0.000012509      0.000024687           
+ VIB|      C                      -0.000052805      0.000036967      0.000059852           
+ VIB|      C                       0.000000887     -0.000003251     -0.000011265           
+ VIB|      H                       0.000001571     -0.000002348      0.000000333           
+ VIB|      H                      -0.000002449      0.000004879      0.000000391           
+ VIB|      H                       0.000059416     -0.000043451     -0.000067237           
+ VIB|      H                       0.000001454     -0.000003770     -0.000006348           
+ VIB|      H                      -0.000000224      0.000001312     -0.000000116           
+ VIB|      H                       0.000001072     -0.000002846     -0.000000298           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    6  coordinate: Y - DY
+ VIB|                                     Total energy:          -9.551234005086
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000002412     -0.000004464     -0.000001247           
+ VIB|      C                       0.000036988     -0.000095419     -0.000103724           
+ VIB|      C                       0.000006856     -0.000014285     -0.000022015           
+ VIB|      H                       0.000000276      0.000000375     -0.000000060           
+ VIB|      H                      -0.000000813     -0.000000102      0.000000120           
+ VIB|      H                      -0.000043480      0.000109545      0.000116525           
+ VIB|      H                      -0.000003773      0.000005805      0.000011000           
+ VIB|      H                      -0.000001312      0.000002170     -0.000000321           
+ VIB|      H                       0.000002847     -0.000003625     -0.000000278           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    6  coordinate: Z - DZ
+ VIB|                                     Total energy:          -9.551233930645
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000246     -0.000000444      0.000000174           
+ VIB|      C                       0.000060438     -0.000104682     -0.000240576           
+ VIB|      C                       0.000000261     -0.000000435      0.000000174           
+ VIB|      H                      -0.000000219      0.000000260      0.000000830           
+ VIB|      H                       0.000000092     -0.000000398      0.000000504           
+ VIB|      H                      -0.000067353      0.000116659      0.000258528           
+ VIB|      H                       0.000006351     -0.000011001     -0.000020968           
+ VIB|      H                      -0.000000115      0.000000320      0.000000830           
+ VIB|      H                       0.000000299     -0.000000278      0.000000504           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    7  coordinate: X - DX
+ VIB|                                     Total energy:          -9.551234030158
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000008922      0.000012509     -0.000024687           
+ VIB|      C                      -0.000052805      0.000036967     -0.000059852           
+ VIB|      C                       0.000000887     -0.000003251      0.000011265           
+ VIB|      H                      -0.000002449      0.000004879     -0.000000391           
+ VIB|      H                       0.000001571     -0.000002348     -0.000000334           
+ VIB|      H                       0.000001453     -0.000003771      0.000006348           
+ VIB|      H                       0.000059416     -0.000043451      0.000067237           
+ VIB|      H                       0.000001072     -0.000002846      0.000000298           
+ VIB|      H                      -0.000000224      0.000001312      0.000000116           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    7  coordinate: Y - DY
+ VIB|                                     Total energy:          -9.551234005086
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000002412     -0.000004464      0.000001247           
+ VIB|      C                       0.000036987     -0.000095419      0.000103723           
+ VIB|      C                       0.000006856     -0.000014285      0.000022015           
+ VIB|      H                      -0.000000813     -0.000000102     -0.000000120           
+ VIB|      H                       0.000000276      0.000000374      0.000000061           
+ VIB|      H                      -0.000003772      0.000005805     -0.000010999           
+ VIB|      H                      -0.000043480      0.000109545     -0.000116525           
+ VIB|      H                       0.000002847     -0.000003625      0.000000278           
+ VIB|      H                      -0.000001312      0.000002170      0.000000321           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    7  coordinate: Z - DZ
+ VIB|                                     Total energy:          -9.551233930838
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000248      0.000000446      0.000000172           
+ VIB|      C                      -0.000060187      0.000104247     -0.000240014           
+ VIB|      C                      -0.000000262      0.000000438      0.000000172           
+ VIB|      H                      -0.000000091      0.000000398      0.000000503           
+ VIB|      H                       0.000000219     -0.000000260      0.000000832           
+ VIB|      H                      -0.000006346      0.000010992     -0.000020945           
+ VIB|      H                       0.000067100     -0.000116220      0.000257945           
+ VIB|      H                      -0.000000299      0.000000278      0.000000503           
+ VIB|      H                       0.000000116     -0.000000320      0.000000832           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    8  coordinate: X - DX
+ VIB|                                     Total energy:          -9.551234030158
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000008922     -0.000012509      0.000024687           
+ VIB|      C                       0.000000887      0.000003251     -0.000011265           
+ VIB|      C                      -0.000052805     -0.000036966      0.000059852           
+ VIB|      H                       0.000001571      0.000002348      0.000000334           
+ VIB|      H                      -0.000002449     -0.000004879      0.000000391           
+ VIB|      H                      -0.000000224     -0.000001312     -0.000000117           
+ VIB|      H                       0.000001072      0.000002846     -0.000000298           
+ VIB|      H                       0.000059416      0.000043451     -0.000067237           
+ VIB|      H                       0.000001454      0.000003770     -0.000006348           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    8  coordinate: Y - DY
+ VIB|                                     Total energy:          -9.551234005082
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000002413     -0.000004465      0.000001246           
+ VIB|      C                      -0.000006850     -0.000014267      0.000022000           
+ VIB|      C                      -0.000036928     -0.000095452      0.000103565           
+ VIB|      H                      -0.000000276      0.000000375      0.000000059           
+ VIB|      H                       0.000000813     -0.000000102     -0.000000119           
+ VIB|      H                       0.000001312      0.000002169      0.000000319           
+ VIB|      H                      -0.000002846     -0.000003623      0.000000279           
+ VIB|      H                       0.000043419      0.000109557     -0.000116354           
+ VIB|      H                       0.000003769      0.000005807     -0.000010994           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    8  coordinate: Z - DZ
+ VIB|                                     Total energy:          -9.551233930645
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                       0.000000246      0.000000444      0.000000174           
+ VIB|      C                       0.000000261      0.000000435      0.000000174           
+ VIB|      C                       0.000060438      0.000104682     -0.000240576           
+ VIB|      H                      -0.000000219     -0.000000260      0.000000830           
+ VIB|      H                       0.000000092      0.000000398      0.000000504           
+ VIB|      H                      -0.000000115     -0.000000320      0.000000830           
+ VIB|      H                       0.000000299      0.000000278      0.000000504           
+ VIB|      H                      -0.000067353     -0.000116659      0.000258528           
+ VIB|      H                       0.000006351      0.000011001     -0.000020968           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    9  coordinate: X - DX
+ VIB|                                     Total energy:          -9.551234030158
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000008922     -0.000012509     -0.000024687           
+ VIB|      C                       0.000000887      0.000003251      0.000011265           
+ VIB|      C                      -0.000052805     -0.000036967     -0.000059852           
+ VIB|      H                      -0.000002449     -0.000004879     -0.000000391           
+ VIB|      H                       0.000001571      0.000002348     -0.000000334           
+ VIB|      H                       0.000001072      0.000002846      0.000000298           
+ VIB|      H                      -0.000000224     -0.000001312      0.000000116           
+ VIB|      H                       0.000001454      0.000003770      0.000006348           
+ VIB|      H                       0.000059416      0.000043451      0.000067237           
+ VIB| REPLICA Nr.    2- Energy and Forces for particle:    9  coordinate: Y - DY
+ VIB|                                     Total energy:          -9.551234005082
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000002413     -0.000004465     -0.000001246           
+ VIB|      C                      -0.000006850     -0.000014267     -0.000022000           
+ VIB|      C                      -0.000036928     -0.000095452     -0.000103565           
+ VIB|      H                       0.000000813     -0.000000102      0.000000119           
+ VIB|      H                      -0.000000276      0.000000375     -0.000000059           
+ VIB|      H                      -0.000002846     -0.000003623     -0.000000279           
+ VIB|      H                       0.000001312      0.000002169     -0.000000319           
+ VIB|      H                       0.000003770      0.000005807      0.000010994           
+ VIB|      H                       0.000043419      0.000109557      0.000116354           
+ VIB| REPLICA Nr.    1- Energy and Forces for particle:    9  coordinate: Z - DZ
+ VIB|                                     Total energy:          -9.551233930838
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000248     -0.000000446      0.000000172           
+ VIB|      C                      -0.000000262     -0.000000438      0.000000172           
+ VIB|      C                      -0.000060187     -0.000104248     -0.000240014           
+ VIB|      H                      -0.000000091     -0.000000398      0.000000503           
+ VIB|      H                       0.000000219      0.000000260      0.000000832           
+ VIB|      H                      -0.000000299     -0.000000278      0.000000503           
+ VIB|      H                       0.000000116      0.000000320      0.000000832           
+ VIB|      H                      -0.000006347     -0.000010992     -0.000020945           
+ VIB|      H                       0.000067100      0.000116220      0.000257945           
+ VIB| 
+  Minimum Structure - Energy and Forces:
+ VIB|                                     Total energy:          -9.551234059860
+ VIB|    ATOM                            X                Y                Z
+ VIB|      C                      -0.000000000     -0.000000000      0.000000000           
+ VIB|      C                       0.000000000     -0.000000000      0.000000000           
+ VIB|      C                       0.000000000      0.000000000      0.000000000           
+ VIB|      H                      -0.000000000      0.000000000     -0.000000001           
+ VIB|      H                      -0.000000000      0.000000000      0.000000001           
+ VIB|      H                       0.000000000     -0.000000000     -0.000000001           
+ VIB|      H                       0.000000000     -0.000000000      0.000000001           
+ VIB|      H                       0.000000000      0.000000000     -0.000000001           
+ VIB|      H                       0.000000000      0.000000000      0.000000001           
+
+ VIB| Hessian (before multiplying by 1E6/(sqrt(mass_i)*sqrt(mass_j)))
+
+                   1             2             3             4             5
+     1 C    6.638817E-01 -3.794743E-08 -4.712924E-08 -1.973137E-01  1.120441E-01
+     2 C   -1.501067E-08  2.409785E-01  1.119047E-08  9.091188E-02 -8.013741E-02
+     3 C   -1.391548E-08  9.422274E-10  6.006695E-01 -8.299612E-10  5.559806E-08
+     4 C   -1.973140E-01  9.091116E-02  1.204955E-08  3.467037E-01 -1.831225E-01
+     5 C    1.120443E-01 -8.013747E-02  4.857420E-08 -1.831229E-01  5.581559E-01
+     6 C    3.023504E-09 -2.928301E-08 -6.038581E-02 -1.822309E-09  2.162850E-09
+     7 C   -1.973138E-01 -9.091125E-02  2.295089E-08 -2.154909E-02 -1.056645E-02
+     8 C   -1.120443E-01 -8.013746E-02 -4.208578E-08  1.056630E-02 -2.559022E-01
+     9 C    5.278468E-08  4.492733E-09 -6.038582E-02 -3.773572E-09  3.485236E-10
+    10 H   -1.167732E-01  4.556780E-08 -1.196781E-01 -1.204504E-02  6.123998E-04
+    11 H   -1.036757E-08 -3.142301E-02 -4.629007E-09  1.071728E-02 -1.346229E-03
+    12 H   -1.206252E-01  4.402847E-08 -2.402952E-01 -5.090730E-04 -8.371054E-06
+    13 H   -1.167733E-01  9.533701E-09  1.196782E-01 -1.204504E-02  6.124088E-04
+    14 H   -1.057781E-08 -3.142301E-02  1.940693E-09  1.071728E-02 -1.346227E-03
+    15 H    1.206252E-01 -1.926322E-08 -2.402953E-01  5.090741E-04  8.330303E-06
+    16 H   -8.926850E-03  1.251761E-02  2.469237E-02 -5.276041E-02  3.695781E-02
+    17 H    2.412669E-03 -4.464421E-03 -1.246555E-03  3.695780E-02 -9.543566E-02
+    18 H    2.473062E-04 -4.450387E-04  1.731411E-04  6.031254E-02 -1.044645E-01
+    19 H   -8.926843E-03  1.251764E-02 -2.469237E-02 -5.276041E-02  3.695784E-02
+    20 H    2.412684E-03 -4.464374E-03  1.246550E-03  3.695780E-02 -9.543564E-02
+    21 H   -2.473090E-04  4.450445E-04  1.731476E-04 -6.031254E-02  1.044645E-01
+    22 H   -8.926867E-03 -1.251763E-02  2.469237E-02  8.850075E-04  3.252191E-03
+    23 H   -2.412640E-03 -4.464337E-03  1.246544E-03 -6.852725E-03 -1.427623E-02
+    24 H    2.472658E-04  4.449860E-04  1.731636E-04  2.617404E-04  4.366769E-04
+    25 H   -8.926890E-03 -1.251755E-02 -2.469239E-02  8.850096E-04  3.252216E-03
+    26 H   -2.412648E-03 -4.464438E-03 -1.246554E-03 -6.852727E-03 -1.427626E-02
+    27 H   -2.473218E-04 -4.449928E-04  1.731420E-04 -2.617361E-04 -4.366849E-04
+
+                   6             7             8             9            10
+     1 C   -1.930452E-08 -1.973140E-01 -1.120442E-01  1.176409E-08 -1.167733E-01
+     2 C    4.823340E-08 -9.091136E-02 -8.013770E-02 -3.100831E-08  7.094675E-08
+     3 C   -6.038579E-02 -1.218434E-07  7.980443E-09 -6.038575E-02 -1.196779E-01
+     4 C   -5.286214E-08 -2.154920E-02  1.056695E-02  4.144672E-08 -1.204512E-02
+     5 C    1.159041E-08 -1.056639E-02 -2.559021E-01  3.450832E-09  6.124000E-04
+     6 C    6.006695E-01  1.371485E-09  4.944334E-08 -6.038580E-02 -1.342582E-02
+     7 C    2.687462E-08  3.467042E-01  1.831223E-01 -2.118290E-08 -1.204496E-02
+     8 C   -3.344964E-08  1.831226E-01  5.581561E-01  5.721473E-08 -6.124963E-04
+     9 C   -6.038579E-02  1.891857E-10  8.460377E-09  6.006695E-01 -1.342576E-02
+    10 H   -1.342571E-02 -1.204503E-02 -6.124458E-04 -1.342574E-02  1.346368E-01
+    11 H    2.076094E-02 -1.071736E-02 -1.346140E-03 -2.076094E-02 -1.420315E-08
+    12 H    1.731700E-04 -5.090435E-04  8.267183E-06  1.731172E-04  1.344529E-01
+    13 H    1.342576E-02 -1.204502E-02 -6.124386E-04  1.342573E-02  7.983239E-03
+    14 H   -2.076096E-02 -1.071736E-02 -1.346201E-03  2.076096E-02 -1.190374E-08
+    15 H    1.731087E-04  5.091168E-04 -8.296509E-06  1.731247E-04  1.269774E-02
+    16 H    5.983910E-02  8.850065E-04 -3.252291E-03 -1.126665E-02  1.571341E-03
+    17 H   -1.036443E-01  6.852738E-03 -1.427633E-02 -2.200751E-02  2.756411E-04
+    18 H   -2.402953E-01  2.617577E-04 -4.367429E-04  1.731350E-04 -2.190041E-04
+    19 H   -5.983906E-02  8.849718E-04 -3.252294E-03  1.126663E-02 -2.449652E-03
+    20 H    1.036443E-01  6.852701E-03 -1.427632E-02  2.200750E-02 -8.129323E-04
+    21 H   -2.402952E-01 -2.617348E-04  4.367358E-04  1.731374E-04 -9.153287E-05
+    22 H   -1.126666E-02 -5.276046E-02 -3.695779E-02  5.983907E-02  1.571308E-03
+    23 H    2.200750E-02 -3.695781E-02 -9.543565E-02  1.036443E-01 -2.756178E-04
+    24 H    1.731614E-04  6.031257E-02  1.044644E-01 -2.402952E-01 -2.190197E-04
+    25 H    1.126662E-02 -5.276049E-02 -3.695774E-02 -5.983908E-02 -2.449685E-03
+    26 H   -2.200751E-02 -3.695777E-02 -9.543569E-02 -1.036443E-01  8.129604E-04
+    27 H    1.731160E-04 -6.031254E-02 -1.044645E-01 -2.402953E-01 -9.153601E-05
+
+                  11            12            13            14            15
+     1 C   -4.706486E-08 -1.206255E-01 -1.167733E-01 -1.669800E-07  1.206255E-01
+     2 C   -3.142294E-02  1.383089E-08  4.601788E-08 -3.142291E-02 -1.220984E-07
+     3 C   -1.838686E-08 -2.402952E-01  1.196779E-01 -8.287751E-09 -2.402953E-01
+     4 C    1.071715E-02 -5.090711E-04 -1.204497E-02  1.071741E-02  5.090340E-04
+     5 C   -1.346315E-03 -8.320651E-06  6.124308E-04 -1.346227E-03  8.342107E-06
+     6 C    2.076095E-02  1.732129E-04  1.342573E-02 -2.076098E-02  1.731152E-04
+     7 C   -1.071697E-02 -5.090590E-04 -1.204512E-02 -1.071717E-02  5.091483E-04
+     8 C   -1.346334E-03  8.319045E-06 -6.123894E-04 -1.346388E-03 -8.343788E-06
+     9 C   -2.076082E-02  1.731489E-04  1.342570E-02  2.076096E-02  1.732258E-04
+    10 H   -1.745851E-08  1.344531E-01  7.983251E-03  2.181688E-08  1.269773E-02
+    11 H    3.429524E-02 -1.166925E-08 -2.138120E-08 -7.255124E-04  4.480292E-08
+    12 H   -3.209453E-08  2.582365E-01 -1.269772E-02  1.513331E-08 -2.095652E-02
+    13 H   -3.923094E-09 -1.269774E-02  1.346368E-01 -2.490312E-08 -1.344531E-01
+    14 H   -7.254920E-04  8.400527E-09 -1.829877E-08  3.429527E-02  5.385167E-08
+    15 H    1.362785E-08 -2.095653E-02 -1.344528E-01  6.123899E-09  2.582365E-01
+    16 H   -2.348510E-03  3.346463E-04 -2.449679E-03  4.879753E-03  3.904835E-04
+    17 H    3.745423E-04 -5.972906E-05 -8.129384E-04 -1.016958E-04  1.197348E-04
+    18 H    2.599313E-04  8.308755E-04  9.156000E-05 -3.980466E-04  5.035830E-04
+    19 H    4.879798E-03 -3.904955E-04  1.571327E-03 -2.348520E-03 -3.346554E-04
+    20 H   -1.016522E-04 -1.197249E-04  2.755990E-04  3.745218E-04  5.971875E-05
+    21 H    3.980373E-04  5.035429E-04  2.190584E-04 -2.599314E-04  8.309111E-04
+    22 H    2.348451E-03  3.346531E-04 -2.449651E-03 -4.879803E-03  3.904895E-04
+    23 H    3.745928E-04  5.971948E-05  8.129252E-04 -1.016381E-04 -1.197258E-04
+    24 H   -2.600046E-04  8.308970E-04  9.156633E-05  3.980093E-04  5.035488E-04
+    25 H   -4.879847E-03 -3.905059E-04  1.571341E-03  2.348501E-03 -3.346574E-04
+    26 H   -1.016479E-04  1.197255E-04 -2.756335E-04  3.745795E-04 -5.970265E-05
+    27 H   -3.980531E-04  5.035551E-04  2.190496E-04  2.599809E-04  8.308837E-04
+
+                  16            17            18            19            20
+     1 C   -8.926801E-03  2.412673E-03  2.473276E-04 -8.926770E-03  2.412718E-03
+     2 C    1.251780E-02 -4.464285E-03 -4.450595E-04  1.251758E-02 -4.464211E-03
+     3 C    2.469244E-02 -1.246587E-03  1.731030E-04 -2.469227E-02  1.246651E-03
+     4 C   -5.276056E-02  3.695780E-02  6.031277E-02 -5.276046E-02  3.695759E-02
+     5 C    3.695772E-02 -9.543571E-02 -1.044647E-01  3.695790E-02 -9.543583E-02
+     6 C    5.983887E-02 -1.036440E-01 -2.402953E-01 -5.983893E-02  1.036439E-01
+     7 C    8.849559E-04  6.852725E-03  2.617377E-04  8.849654E-04  6.852765E-03
+     8 C   -3.252129E-03 -1.427624E-02 -4.367063E-04 -3.252236E-03 -1.427627E-02
+     9 C   -1.126664E-02 -2.200754E-02  1.731417E-04  1.126663E-02  2.200748E-02
+    10 H    1.571306E-03  2.756305E-04 -2.190427E-04 -2.449723E-03 -8.129460E-04
+    11 H   -2.348585E-03  3.744806E-04  2.599771E-04  4.879814E-03 -1.017968E-04
+    12 H    3.345935E-04 -5.969504E-05  8.309184E-04 -3.905653E-04 -1.197801E-04
+    13 H   -2.449673E-03 -8.129294E-04  9.155010E-05  1.571289E-03  2.756244E-04
+    14 H    4.879640E-03 -1.017329E-04 -3.980426E-04 -2.348525E-03  3.744749E-04
+    15 H    3.904640E-04  1.197766E-04  5.035898E-04 -3.347336E-04  5.968601E-05
+    16 H    5.938065E-02 -4.344917E-02 -6.722654E-02  1.451630E-03 -3.770922E-03
+    17 H   -4.344915E-02  1.095514E-01  1.164398E-01 -3.771083E-03  5.806099E-03
+    18 H   -6.722634E-02  1.164395E-01  2.582365E-01  6.348903E-03 -1.099643E-02
+    19 H    1.451691E-03 -3.770989E-03  6.348853E-03  5.938059E-02 -4.344907E-02
+    20 H   -3.770996E-03  5.806068E-03 -1.099658E-02 -4.344920E-02  1.095514E-01
+    21 H   -6.348856E-03  1.099655E-02 -2.095652E-02  6.722638E-02 -1.164394E-01
+    22 H   -2.238752E-04 -1.312086E-03 -1.155973E-04  1.072334E-03  2.846334E-03
+    23 H    1.312053E-03  2.169717E-03  3.196755E-04 -2.846349E-03 -3.623643E-03
+    24 H   -1.156002E-04 -3.196656E-04  8.309038E-04  2.989533E-04  2.782864E-04
+    25 H    1.072302E-03  2.846350E-03  2.989394E-04 -2.238574E-04 -1.312094E-03
+    26 H   -2.846346E-03 -3.623681E-03 -2.783134E-04  1.312102E-03  2.169743E-03
+    27 H   -2.989352E-04 -2.783087E-04  5.035801E-04  1.156279E-04  3.196546E-04
+
+                  21            22            23            24            25
+     1 C   -2.473408E-04 -8.926847E-03 -2.412598E-03  2.473372E-04 -8.926860E-03
+     2 C    4.450139E-04 -1.251768E-02 -4.464370E-03  4.450312E-04 -1.251763E-02
+     3 C    1.731021E-04  2.469236E-02  1.246627E-03  1.731378E-04 -2.469238E-02
+     4 C   -6.031273E-02  8.852855E-04 -6.853050E-03  2.617008E-04  8.850450E-04
+     5 C    1.044648E-01  3.252367E-03 -1.427628E-02  4.367101E-04  3.252200E-03
+     6 C   -2.402953E-01 -1.126640E-02  2.200757E-02  1.730819E-04  1.126667E-02
+     7 C   -2.617253E-04 -5.276062E-02 -3.695779E-02  6.031278E-02 -5.276053E-02
+     8 C    4.367113E-04 -3.695777E-02 -9.543574E-02  1.044647E-01 -3.695776E-02
+     9 C    1.731393E-04  5.983886E-02  1.036441E-01 -2.402953E-01 -5.983887E-02
+    10 H   -9.155706E-05  1.571326E-03 -2.756441E-04 -2.190302E-04 -2.449675E-03
+    11 H    3.980516E-04  2.348595E-03  3.745028E-04 -2.599451E-04 -4.879760E-03
+    12 H    5.035891E-04  3.346754E-04  5.966983E-05  8.309059E-04 -3.904857E-04
+    13 H    2.190523E-04 -2.449690E-03  8.129248E-04  9.154404E-05  1.571326E-03
+    14 H   -2.599530E-04 -4.879734E-03 -1.017130E-04  3.980300E-04  2.348534E-03
+    15 H    8.309203E-04  3.905099E-04 -1.197534E-04  5.035768E-04 -3.346382E-04
+    16 H   -6.348871E-03 -2.239861E-04  1.312117E-03 -1.155989E-04  1.072282E-03
+    17 H    1.099657E-02 -1.312170E-03  2.169683E-03 -3.196640E-04  2.846343E-03
+    18 H   -2.095652E-02 -1.157733E-04  3.196456E-04  8.309247E-04  2.989300E-04
+    19 H    6.722652E-02  1.072156E-03 -2.846133E-03  2.989561E-04 -2.238832E-04
+    20 H   -1.164398E-01  2.846301E-03 -3.623593E-03  2.783145E-04 -1.312074E-03
+    21 H    2.582365E-01 -2.990787E-04  2.782815E-04  5.035893E-04  1.155829E-04
+    22 H   -2.989381E-04  5.938063E-02  4.344919E-02 -6.722656E-02  1.451689E-03
+    23 H    2.782918E-04  4.344912E-02  1.095515E-01 -1.164398E-01  3.770992E-03
+    24 H    5.035758E-04 -6.722631E-02 -1.164396E-01  2.582365E-01  6.348862E-03
+    25 H    1.155937E-04  1.451746E-03  3.770982E-03  6.348869E-03  5.938061E-02
+    26 H   -3.196638E-04  3.770961E-03  5.806060E-03  1.099657E-02  4.344915E-02
+    27 H    8.309003E-04 -6.348852E-03 -1.099657E-02 -2.095652E-02  6.722634E-02
+
+                  26            27
+     1 C   -2.412654E-03 -2.473210E-04
+     2 C   -4.464387E-03 -4.450520E-04
+     3 C   -1.246498E-03  1.731400E-04
+     4 C   -6.852685E-03 -2.617548E-04
+     5 C   -1.427623E-02 -4.367067E-04
+     6 C   -2.200747E-02  1.728859E-04
+     7 C   -3.695795E-02 -6.031254E-02
+     8 C   -9.543560E-02 -1.044649E-01
+     9 C   -1.036441E-01 -2.402951E-01
+    10 H    8.129135E-04 -9.160659E-05
+    11 H   -1.016786E-04 -3.979571E-04
+    12 H    1.197106E-04  5.035548E-04
+    13 H   -2.756184E-04  2.190435E-04
+    14 H    3.745382E-04  2.598107E-04
+    15 H   -5.973332E-05  8.308920E-04
+    16 H   -2.846374E-03 -2.988267E-04
+    17 H   -3.623704E-03 -2.782564E-04
+    18 H   -2.783447E-04  5.036592E-04
+    19 H    1.312059E-03  1.155578E-04
+    20 H    2.169706E-03  3.197004E-04
+    21 H   -3.197076E-04  8.310145E-04
+    22 H    3.771057E-03 -6.349047E-03
+    23 H    5.806034E-03 -1.099651E-02
+    24 H    1.099662E-02 -2.095654E-02
+    25 H    4.344925E-02  6.722649E-02
+    26 H    1.095513E-01  1.164399E-01
+    27 H    1.164396E-01  2.582365E-01
+
+ VIB| Hessian in cartesian coordinates (mass weighted)
+
+                   1             2             3             4             5
+     1 C    3.032231E+01 -1.733221E-06 -2.152593E-06 -9.012158E+00  5.117532E+00
+     2 C   -6.856014E-07  1.100652E+01  5.111165E-07  4.152333E+00 -3.660217E+00
+     3 C   -6.355793E-07  4.303555E-08  2.743514E+01 -3.790787E-08  2.539400E-06
+     4 C   -9.012170E+00  4.152300E+00  5.503544E-07  1.583544E+01 -8.363986E+00
+     5 C    5.117541E+00 -3.660220E+00  2.218591E-06 -8.364003E+00  2.549336E+01
+     6 C    1.380963E-07 -1.337480E-06 -2.758077E+00 -8.323261E-08  9.878658E-08
+     7 C   -9.012164E+00 -4.152305E+00  1.048265E-06 -9.842387E-01 -4.826150E-01
+     8 C   -5.117542E+00 -3.660219E+00 -1.922237E-06  4.826082E-01 -1.168815E+01
+     9 C    2.410901E-06  2.052023E-07 -2.758078E+00 -1.723551E-07  1.591856E-08
+    10 H   -1.841119E+01  7.184498E-06 -1.886919E+01 -1.899094E+00  9.655470E-02
+    11 H   -1.634614E-06 -4.954344E+00 -7.298376E-07  1.689751E+00 -2.122547E-01
+    12 H   -1.901851E+01  6.941798E-06 -3.788642E+01 -8.026357E-02 -1.319832E-03
+    13 H   -1.841119E+01  1.503142E-06  1.886919E+01 -1.899094E+00  9.655612E-02
+    14 H   -1.667762E-06 -4.954345E+00  3.059815E-07  1.689751E+00 -2.122544E-01
+    15 H    1.901851E+01 -3.037157E-06 -3.788642E+01  8.026374E-02  1.313407E-03
+    16 H   -1.407462E+00  1.973603E+00  3.893150E+00 -8.318529E+00  5.826995E+00
+    17 H    3.803962E-01 -7.038880E-01 -1.965395E-01  5.826993E+00 -1.504697E+01
+    18 H    3.899181E-02 -7.016753E-02  2.729849E-02  9.509245E+00 -1.647051E+01
+    19 H   -1.407461E+00  1.973608E+00 -3.893150E+00 -8.318529E+00  5.826999E+00
+    20 H    3.803986E-01 -7.038805E-01  1.965387E-01  5.826993E+00 -1.504697E+01
+    21 H   -3.899224E-02  7.016845E-02  2.729951E-02 -9.509245E+00  1.647051E+01
+    22 H   -1.407465E+00 -1.973606E+00  3.893150E+00  1.395357E-01  5.127604E-01
+    23 H   -3.803915E-01 -7.038747E-01  1.965378E-01 -1.080443E+00 -2.250878E+00
+    24 H    3.898543E-02  7.015922E-02  2.730203E-02  4.126760E-02  6.884915E-02
+    25 H   -1.407468E+00 -1.973593E+00 -3.893154E+00  1.395360E-01  5.127643E-01
+    26 H   -3.803929E-01 -7.038906E-01 -1.965394E-01 -1.080443E+00 -2.250882E+00
+    27 H   -3.899427E-02 -7.016029E-02  2.729862E-02 -4.126692E-02 -6.885042E-02
+
+                   6             7             8             9            10
+     1 C   -8.817197E-07 -9.012170E+00 -5.117538E+00  5.373164E-07 -1.841119E+01
+     2 C    2.203025E-06 -4.152310E+00 -3.660231E+00 -1.416282E-06  1.118590E-05
+     3 C   -2.758077E+00 -5.565108E-06  3.645009E-07 -2.758075E+00 -1.886915E+01
+     4 C   -2.414439E-06 -9.842438E-01  4.826378E-01  1.893049E-06 -1.899107E+00
+     5 C    5.293834E-07 -4.826122E-01 -1.168814E+01  1.576142E-07  9.655473E-02
+     6 C    2.743514E+01  6.264156E-08  2.258289E-06 -2.758077E+00 -2.116797E+00
+     7 C    1.227479E-06  1.583546E+01  8.363976E+00 -9.675133E-07 -1.899082E+00
+     8 C   -1.527788E-06  8.363991E+00  2.549337E+01  2.613241E-06 -9.656992E-02
+     9 C   -2.758077E+00  8.640919E-09  3.864215E-07  2.743514E+01 -2.116788E+00
+    10 H   -2.116780E+00 -1.899093E+00 -9.656196E-02 -2.116785E+00  7.327721E+01
+    11 H    3.273297E+00 -1.689764E+00 -2.122407E-01 -3.273297E+00 -7.730183E-06
+    12 H    2.730304E-02 -8.025892E-02  1.303455E-03  2.729471E-02  7.317711E+01
+    13 H    2.116788E+00 -1.899092E+00 -9.656082E-02  2.116783E+00  4.344946E+00
+    14 H   -3.273300E+00 -1.689764E+00 -2.122503E-01  3.273300E+00 -6.478709E-06
+    15 H    2.729338E-02  8.027047E-02 -1.308079E-03  2.729591E-02  6.910854E+00
+    16 H    9.434598E+00  1.395355E-01 -5.127762E-01 -1.776369E+00  8.552154E-01
+    17 H   -1.634120E+01  1.080445E+00 -2.250893E+00 -3.469839E+00  1.500200E-01
+    18 H   -3.788642E+01  4.127033E-02 -6.885956E-02  2.729753E-02 -1.191949E-01
+    19 H   -9.434593E+00  1.395301E-01 -5.127766E-01  1.776367E+00 -1.333244E+00
+    20 H    1.634120E+01  1.080439E+00 -2.250892E+00  3.469837E+00 -4.424453E-01
+    21 H   -3.788642E+01 -4.126671E-02  6.885844E-02  2.729790E-02 -4.981754E-02
+    22 H   -1.776371E+00 -8.318537E+00 -5.826992E+00  9.434595E+00  8.551975E-01
+    23 H    3.469837E+00 -5.826995E+00 -1.504697E+01  1.634120E+01 -1.500073E-01
+    24 H    2.730169E-02  9.509249E+00  1.647050E+01 -3.788642E+01 -1.192033E-01
+    25 H    1.776364E+00 -8.318543E+00 -5.826984E+00 -9.434596E+00 -1.333262E+00
+    26 H   -3.469838E+00 -5.826989E+00 -1.504698E+01 -1.634120E+01  4.424606E-01
+    27 H    2.729452E-02 -9.509245E+00 -1.647051E+01 -3.788642E+01 -4.981925E-02
+
+                  11            12            13            14            15
+     1 C   -7.420534E-06 -1.901856E+01 -1.841119E+01 -2.632709E-05  1.901856E+01
+     2 C   -4.954333E+00  2.180663E-06  7.255460E-06 -4.954328E+00 -1.925078E-05
+     3 C   -2.898985E-06 -3.788642E+01  1.886915E+01 -1.306698E-06 -3.788643E+01
+     4 C    1.689731E+00 -8.026328E-02 -1.899084E+00  1.689773E+00  8.025742E-02
+     5 C   -2.122683E-01 -1.311885E-03  9.655960E-02 -2.122543E-01  1.315268E-03
+     6 C    3.273298E+00  2.730981E-02  2.116782E+00 -3.273304E+00  2.729440E-02
+     7 C   -1.689703E+00 -8.026136E-02 -1.899108E+00 -1.689735E+00  8.027544E-02
+     8 C   -2.122712E-01  1.311632E-03 -9.655307E-02 -2.122797E-01 -1.315533E-03
+     9 C   -3.273279E+00  2.729971E-02  2.116777E+00  3.273300E+00  2.731184E-02
+    10 H   -9.501942E-06  7.317723E+01  4.344952E+00  1.187402E-05  6.910850E+00
+    11 H    1.866548E+01 -6.351089E-06 -1.163690E-05 -3.948663E-01  2.438437E-05
+    12 H   -1.746772E-05  1.405474E+02 -6.910842E+00  8.236433E-06 -1.140576E+01
+    13 H   -2.135177E-06 -6.910850E+00  7.327720E+01 -1.355374E-05 -7.317723E+01
+    14 H   -3.948552E-01  4.572058E-06 -9.959259E-06  1.866549E+01  2.930923E-05
+    15 H    7.417072E-06 -1.140577E+01 -7.317708E+01  3.332984E-06  1.405474E+02
+    16 H   -1.278196E+00  1.821341E-01 -1.333259E+00  2.655847E+00  2.125240E-01
+    17 H    2.038478E-01 -3.250805E-02 -4.424487E-01 -5.534879E-02  6.516669E-02
+    18 H    1.414698E-01  4.522110E-01  4.983231E-02 -2.166403E-01  2.740793E-01
+    19 H    2.655871E+00 -2.125305E-01  8.552083E-01 -1.278202E+00 -1.821390E-01
+    20 H   -5.532508E-02 -6.516130E-02  1.499971E-01  2.038367E-01  3.250244E-02
+    21 H    2.166352E-01  2.740575E-01  1.192244E-01 -1.414699E-01  4.522304E-01
+    22 H    1.278164E+00  1.821378E-01 -1.333243E+00 -2.655874E+00  2.125273E-01
+    23 H    2.038753E-01  3.250283E-02  4.424414E-01 -5.531739E-02 -6.516178E-02
+    24 H   -1.415097E-01  4.522228E-01  4.983575E-02  2.166199E-01  2.740607E-01
+    25 H   -2.655898E+00 -2.125362E-01  8.552159E-01  1.278191E+00 -1.821401E-01
+    26 H   -5.532274E-02  6.516164E-02 -1.500159E-01  2.038681E-01 -3.249367E-02
+    27 H   -2.166438E-01  2.740641E-01  1.192196E-01  1.414968E-01  4.522155E-01
+
+                  16            17            18            19            20
+     1 C   -1.407454E+00  3.803968E-01  3.899518E-02 -1.407449E+00  3.804039E-01
+     2 C    1.973633E+00 -7.038665E-01 -7.017081E-02  1.973598E+00 -7.038549E-01
+     3 C    3.893162E+00 -1.965445E-01  2.729248E-02 -3.893135E+00  1.965546E-01
+     4 C   -8.318553E+00  5.826993E+00  9.509280E+00 -8.318538E+00  5.826959E+00
+     5 C    5.826980E+00 -1.504698E+01 -1.647055E+01  5.827009E+00 -1.504700E+01
+     6 C    9.434563E+00 -1.634115E+01 -3.788642E+01 -9.434572E+00  1.634113E+01
+     7 C    1.395276E-01  1.080443E+00  4.126717E-02  1.395291E-01  1.080449E+00
+     8 C   -5.127506E-01 -2.250879E+00 -6.885379E-02 -5.127674E-01 -2.250884E+00
+     9 C   -1.776367E+00 -3.469844E+00  2.729858E-02  1.776366E+00  3.469834E+00
+    10 H    8.551968E-01  1.500142E-01 -1.192159E-01 -1.333282E+00 -4.424528E-01
+    11 H   -1.278237E+00  2.038142E-01  1.414947E-01  2.655880E+00 -5.540378E-02
+    12 H    1.821053E-01 -3.248953E-02  4.522344E-01 -2.125685E-01 -6.519134E-02
+    13 H   -1.333255E+00 -4.424437E-01  4.982692E-02  8.551873E-01  1.500109E-01
+    14 H    2.655786E+00 -5.536897E-02 -2.166380E-01 -1.278204E+00  2.038112E-01
+    15 H    2.125133E-01  6.518943E-02  2.740830E-01 -1.821816E-01  3.248462E-02
+    16 H    3.231843E+01 -2.364758E+01 -3.658861E+01  7.900617E-01 -2.052356E+00
+    17 H   -2.364757E+01  5.962427E+01  6.337334E+01 -2.052444E+00  3.160019E+00
+    18 H   -3.658851E+01  6.337319E+01  1.405474E+02  3.455444E+00 -5.984899E+00
+    19 H    7.900950E-01 -2.052393E+00  3.455417E+00  3.231839E+01 -2.364752E+01
+    20 H   -2.052397E+00  3.160002E+00 -5.984980E+00 -2.364760E+01  5.962430E+01
+    21 H   -3.455419E+00  5.984965E+00 -1.140577E+01  3.658853E+01 -6.337315E+01
+    22 H   -1.218460E-01 -7.141139E-01 -6.291482E-02  5.836269E-01  1.549142E+00
+    23 H    7.140960E-01  1.180887E+00  1.739861E-01 -1.549150E+00 -1.972198E+00
+    24 H   -6.291642E-02 -1.739807E-01  4.522265E-01  1.627079E-01  1.514598E-01
+    25 H    5.836097E-01  1.549150E+00  1.627003E-01 -1.218363E-01 -7.141184E-01
+    26 H   -1.549148E+00 -1.972219E+00 -1.514744E-01  7.141228E-01  1.180901E+00
+    27 H   -1.626980E-01 -1.514719E-01  2.740778E-01  6.293144E-02  1.739747E-01
+
+                  21            22            23            24            25
+     1 C   -3.899726E-02 -1.407461E+00 -3.803850E-01  3.899670E-02 -1.407463E+00
+     2 C    7.016361E-02 -1.973614E+00 -7.038799E-01  7.016635E-02 -1.973606E+00
+     3 C    2.729234E-02  3.893149E+00  1.965508E-01  2.729797E-02 -3.893152E+00
+     4 C   -9.509275E+00  1.395795E-01 -1.080494E+00  4.126135E-02  1.395416E-01
+     5 C    1.647055E+01  5.127881E-01 -2.250886E+00  6.885439E-02  5.127617E-01
+     6 C   -3.788642E+01 -1.776329E+00  3.469849E+00  2.728916E-02  1.776372E+00
+     7 C   -4.126521E-02 -8.318563E+00 -5.826992E+00  9.509282E+00 -8.318549E+00
+     8 C    6.885458E-02 -5.826988E+00 -1.504698E+01  1.647055E+01 -5.826987E+00
+     9 C    2.729821E-02  9.434562E+00  1.634116E+01 -3.788642E+01 -9.434563E+00
+    10 H   -4.983071E-02  8.552077E-01 -1.500216E-01 -1.192091E-01 -1.333256E+00
+    11 H    2.166429E-01  1.278243E+00  2.038263E-01 -1.414773E-01 -2.655851E+00
+    12 H    2.740827E-01  1.821499E-01  3.247581E-02  4.522276E-01 -2.125252E-01
+    13 H    1.192211E-01 -1.333265E+00  4.424413E-01  4.982362E-02  8.552074E-01
+    14 H   -1.414816E-01 -2.655837E+00 -5.535818E-02  2.166312E-01  1.278210E+00
+    15 H    4.522354E-01  2.125383E-01 -6.517679E-02  2.740760E-01 -1.821297E-01
+    16 H   -3.455427E+00 -1.219063E-01  7.141311E-01 -6.291569E-02  5.835985E-01
+    17 H    5.984977E+00 -7.141597E-01  1.180869E+00 -1.739798E-01  1.549146E+00
+    18 H   -1.140576E+01 -6.301059E-02  1.739698E-01  4.522378E-01  1.626952E-01
+    19 H    3.658861E+01  5.835303E-01 -1.549032E+00  1.627094E-01 -1.218503E-01
+    20 H   -6.337334E+01  1.549123E+00 -1.972171E+00  1.514751E-01 -7.141075E-01
+    21 H    1.405474E+02 -1.627761E-01  1.514571E-01  2.740828E-01  6.290695E-02
+    22 H   -1.626996E-01  3.231841E+01  2.364759E+01 -3.658863E+01  7.900940E-01
+    23 H    1.514627E-01  2.364755E+01  5.962431E+01 -6.337333E+01  2.052395E+00
+    24 H    2.740754E-01 -3.658849E+01 -6.337322E+01  1.405474E+02  3.455422E+00
+    25 H    6.291285E-02  7.901249E-01  2.052389E+00  3.455426E+00  3.231840E+01
+    26 H   -1.739797E-01  2.052378E+00  3.159998E+00  5.984976E+00  2.364757E+01
+    27 H    4.522246E-01 -3.455417E+00 -5.984979E+00 -1.140576E+01  3.658850E+01
+
+                  26            27
+     1 C   -3.803937E-01 -3.899414E-02
+     2 C   -7.038825E-01 -7.016963E-02
+     3 C   -1.965306E-01  2.729831E-02
+     4 C   -1.080436E+00 -4.126987E-02
+     5 C   -2.250878E+00 -6.885385E-02
+     6 C   -3.469833E+00  2.725826E-02
+     7 C   -5.827017E+00 -9.509244E+00
+     8 C   -1.504696E+01 -1.647057E+01
+     9 C   -1.634117E+01 -3.788640E+01
+    10 H    4.424351E-01 -4.985767E-02
+    11 H   -5.533946E-02 -2.165915E-01
+    12 H    6.515350E-02  2.740640E-01
+    13 H   -1.500077E-01  1.192163E-01
+    14 H    2.038456E-01  1.414042E-01
+    15 H   -3.251037E-02  4.522200E-01
+    16 H   -1.549163E+00 -1.626390E-01
+    17 H   -1.972232E+00 -1.514434E-01
+    18 H   -1.514915E-01  2.741208E-01
+    19 H    7.140993E-01  6.289330E-02
+    20 H    1.180881E+00  1.739996E-01
+    21 H   -1.740036E-01  4.522867E-01
+    22 H    2.052430E+00 -3.455523E+00
+    23 H    3.159983E+00 -5.984943E+00
+    24 H    5.985005E+00 -1.140578E+01
+    25 H    2.364763E+01  3.658859E+01
+    26 H    5.962424E+01  6.337338E+01
+    27 H    6.337322E+01  1.405474E+02
+
+ VIB| Cartesian Low frequencies ---
+ VIB| -6.8419285E-05 -3.8463270E-05 -2.3526513E-05  4.5230257E-06  7.2010175E-06
+ VIB|  3.7621662E-05  1.2169294E+01  1.2169367E+01  1.4105739E+01  1.9260474E+01
+ VIB|  1.9260503E+01  2.3210765E+01  2.3223803E+01  2.3223889E+01  2.5615134E+01
+ VIB|  2.8125342E+01  2.8125349E+01  3.3254769E+01  4.2100809E+01  4.2100857E+01
+ VIB|  4.5903735E+01  1.9852083E+02  1.9852086E+02  1.9894305E+02  2.0361023E+02
+ VIB|  2.0361034E+02  2.0617752E+02
+
+ VIB| Eigenvectors before removal of rotations and translations
+
+                   1             2             3             4             5
+     1 C   -2.084241E-02 -2.026599E-01 -2.961317E-01  3.269395E-01  1.811013E-01
+     2 C   -2.418811E-02  2.588317E-01  4.077930E-01  3.705845E-01  1.910064E-02
+     3 C    4.589594E-01 -3.295393E-01  1.075888E-01  2.283035E-01 -5.097387E-01
+     4 C   -6.002588E-03 -2.634923E-01 -3.797373E-01  3.239394E-01  2.605441E-01
+     5 C    1.514140E-03  1.534674E-01  2.629856E-01  3.653893E-01  1.567000E-01
+     6 C   -5.647204E-01 -3.689889E-01  1.725945E-01  1.286446E-01 -3.726787E-01
+     7 C   -3.568194E-02 -1.418288E-01 -2.125278E-01  3.299391E-01  1.016594E-01
+     8 C    1.514052E-03  1.534678E-01  2.629862E-01  3.653894E-01  1.566994E-01
+     9 C   -1.305515E-01  3.888468E-01 -3.582541E-01  2.411436E-01 -5.308910E-01
+    10 H   -1.700560E-01  1.032136E-02 -1.265409E-01  8.588361E-02  6.424844E-02
+    11 H    6.606342E-02  2.223187E-01  4.373379E-02  1.278504E-01 -4.045700E-02
+    12 H    2.392423E-01 -1.401966E-01  5.757691E-02  7.185757E-02 -1.553030E-01
+    13 H    1.579804E-01 -1.277386E-01 -4.503207E-02  1.035388E-01  4.067777E-02
+    14 H   -8.685194E-02 -4.458860E-02  2.306956E-01  8.822908E-02  1.526295E-02
+    15 H    2.392423E-01 -1.401969E-01  5.757685E-02  7.185770E-02 -1.553031E-01
+    16 H   -1.628224E-01 -1.932882E-02 -1.672830E-01  8.442219E-02  1.029643E-01
+    17 H    7.859170E-02  1.709723E-01 -2.684035E-02  1.253187E-01  2.659942E-02
+    18 H   -2.596455E-01 -1.594227E-01  8.925787E-02  2.328887E-02 -8.850730E-02
+    19 H    1.652103E-01 -1.573822E-01 -8.577884E-02  1.020759E-01  7.939394E-02
+    20 H   -7.432784E-02 -9.594078E-02  1.601276E-01  8.569606E-02  8.232082E-02
+    21 H   -2.596454E-01 -1.594227E-01  8.925796E-02  2.328902E-02 -8.850715E-02
+    22 H   -1.772862E-01  3.996808E-02 -8.579872E-02  8.734660E-02  2.552981E-02
+    23 H    7.858850E-02  1.709732E-01 -2.684000E-02  1.253188E-01  2.659748E-02
+    24 H   -4.805473E-02  2.099074E-01 -1.694509E-01  7.811527E-02 -1.656125E-01
+    25 H    1.507459E-01 -9.809184E-02 -4.287816E-03  1.049992E-01  1.963730E-03
+    26 H   -7.432460E-02 -9.594182E-02  1.601283E-01  8.569547E-02  8.232324E-02
+    27 H   -4.805452E-02  2.099073E-01 -1.694506E-01  7.811535E-02 -1.656125E-01
+
+                   6             7             8             9            10
+     1 C    1.286085E-01 -3.980075E-07  8.714794E-07  4.359886E-07 -4.520861E-01
+     2 C    3.739558E-01  1.940634E-06 -1.933154E-06  3.181404E-06 -2.965717E-02
+     3 C   -5.975666E-02 -1.373901E-02  9.432228E-02  1.156936E-01  3.663782E-07
+     4 C   -2.615988E-01 -3.844405E-06  4.607227E-06 -3.421648E-06  7.247847E-02
+     5 C   -3.019009E-01 -6.298352E-07  2.818180E-06 -2.222175E-06  3.489232E-01
+     6 C   -7.779509E-02  8.855105E-02 -3.526268E-02  1.156963E-01 -4.375873E-07
+     7 C    5.188130E-01  4.159925E-07 -3.212772E-06  3.351674E-06  1.380558E-01
+     8 C   -3.018993E-01  1.454017E-06  3.409101E-06 -2.188754E-06 -2.946523E-01
+     9 C   -9.876593E-02 -7.482103E-02 -5.905872E-02  1.156934E-01 -3.464251E-07
+    10 H    3.145601E-02 -4.492127E-02  3.083918E-01  3.465529E-01 -1.318916E-01
+    11 H    1.936925E-01 -4.410586E-01 -6.424006E-02 -6.567885E-06 -4.175539E-02
+    12 H   -1.355227E-02  2.619001E-02 -1.797988E-01 -1.996822E-01  1.676806E-03
+    13 H    4.305664E-02  4.492130E-02 -3.083908E-01 -3.465527E-01 -1.318931E-01
+    14 H    2.010793E-01  4.410539E-01  6.423705E-02  5.636579E-06 -4.176102E-02
+    15 H   -1.355250E-02  2.619023E-02 -1.797986E-01 -1.996822E-01 -1.677540E-03
+    16 H   -1.587068E-01 -2.875629E-01 -3.009652E-01 -1.732774E-01  2.504998E-01
+    17 H   -1.356795E-01  1.682905E-01 -3.068919E-01  3.001313E-01  2.342118E-01
+    18 H   -2.234239E-02 -1.687995E-01  6.721853E-02 -1.996862E-01 -9.857192E-04
+    19 H   -1.471066E-01  2.875711E-01  3.009540E-01  1.732834E-01  2.505011E-01
+    20 H   -1.282916E-01 -1.682858E-01  3.068872E-01 -3.001281E-01  2.342153E-01
+    21 H   -2.234267E-02 -1.688000E-01  6.721952E-02 -1.996863E-01  9.872887E-04
+    22 H    2.216204E-01  3.614714E-01 -2.064278E-01 -1.732741E-01  2.983029E-01
+    23 H   -1.356781E-01  7.376486E-02  3.421432E-01 -3.001255E-01 -2.349349E-01
+    24 H   -3.256289E-02  1.426165E-01  1.125757E-01 -1.996825E-01 -6.912135E-04
+    25 H    2.332214E-01 -3.614700E-01  2.064330E-01  1.732684E-01  2.983044E-01
+    26 H   -1.282942E-01 -7.376812E-02 -3.421473E-01  3.001277E-01 -2.349342E-01
+    27 H   -3.256252E-02  1.426187E-01  1.125767E-01 -1.996819E-01  6.902290E-04
+
+                  11            12            13            14            15
+     1 C   -4.606385E-02  6.418943E-04 -2.748591E-01 -6.269994E-02  9.123432E-08
+     2 C    2.910557E-01 -3.283171E-01  1.201128E-01 -5.298736E-01  1.037424E-05
+     3 C    5.256458E-07  2.057314E-06 -1.012724E-06  2.357609E-06 -5.162886E-07
+     4 C    3.325204E-01  2.825253E-01  4.090854E-01 -2.737409E-01 -4.845751E-06
+     5 C   -2.335133E-01  1.631048E-01  3.321752E-01  1.530087E-01 -6.332840E-06
+     6 C    3.681483E-07  3.653577E-06  2.000554E-06 -2.431580E-06  5.307716E-06
+     7 C   -3.110698E-01 -2.840546E-01  2.486511E-01  4.237818E-01  1.033855E-07
+     8 C   -2.990885E-01  1.647238E-01 -3.649484E-01 -6.018498E-03 -1.117403E-06
+     9 C   -1.134945E-06 -3.222062E-06  1.873595E-07  6.562075E-07 -4.456669E-06
+    10 H   -1.343767E-02  1.785595E-04 -7.620909E-02 -1.738238E-02 -1.795323E-06
+    11 H    4.098328E-01  3.365981E-01 -8.228340E-02  3.641131E-01 -4.082545E-01
+    12 H    1.704811E-04  3.006571E-06 -1.289619E-03 -2.947686E-04  8.481725E-07
+    13 H   -1.343962E-02  1.774359E-04 -7.620645E-02 -1.738607E-02 -2.787926E-07
+    14 H    4.098332E-01  3.366147E-01 -8.227432E-02  3.641244E-01  4.082347E-01
+    15 H   -1.712980E-04 -3.079553E-06  1.290645E-03  2.935231E-04 -3.333346E-07
+    16 H    2.625279E-01 -2.902677E-01 -3.215011E-01  5.830030E-02  3.535623E-01
+    17 H    2.743576E-02 -1.675801E-01 -1.590008E-01  1.199010E-01  2.041308E-01
+    18 H    1.367229E-03 -4.059149E-06  3.885054E-04  1.264543E-03 -1.802402E-07
+    19 H    2.625302E-01 -2.902826E-01 -3.215034E-01  5.829441E-02 -3.535446E-01
+    20 H    2.743894E-02 -1.676037E-01 -1.590084E-01  1.199028E-01 -2.041255E-01
+    21 H   -1.366291E-03 -2.647048E-06 -3.914721E-04 -1.263314E-03 -1.613862E-06
+    22 H   -2.066083E-01  2.916268E-01 -2.631288E-01 -1.916662E-01 -3.535541E-01
+    23 H   -2.036370E-02 -1.681735E-01  9.053711E-02  1.768302E-01  2.041288E-01
+    24 H   -1.536348E-03 -5.770616E-06  9.011619E-04 -9.683360E-04  1.154322E-06
+    25 H   -2.066082E-01  2.916342E-01 -2.631284E-01 -1.916609E-01  3.535530E-01
+    26 H   -2.036979E-02 -1.681742E-01  9.053540E-02  1.768225E-01 -2.041255E-01
+    27 H    1.539186E-03  2.277480E-06 -9.004441E-04  9.712435E-04 -4.078753E-07
+
+                  16            17            18            19            20
+     1 C   -7.555701E-07  8.446197E-07 -3.795830E-01 -1.484263E-01 -2.120230E-01
+     2 C    2.452783E-06 -1.170380E-06 -1.692567E-06  1.969584E-03 -1.379544E-03
+     3 C    4.500155E-01 -1.662090E-01 -1.155459E-06 -5.217847E-08  4.321302E-09
+     4 C   -4.332686E-07 -3.646005E-06  1.897922E-01 -1.290951E-01  9.191531E-03
+     5 C   -1.370273E-06 -1.089559E-07 -3.287279E-01  2.231821E-01 -2.071308E-02
+     6 C   -8.106711E-02  4.728299E-01  1.132020E-06 -3.524550E-07 -1.385754E-07
+     7 C    1.366855E-06  2.717920E-06  1.897903E-01  5.281345E-02 -1.181555E-01
+     8 C   -4.537063E-07 -2.530286E-07  3.287301E-01  9.583388E-02 -2.026156E-01
+     9 C   -3.689488E-01 -3.066203E-01  2.365264E-07 -5.840599E-08 -1.070876E-07
+    10 H    3.108428E-01 -1.148064E-01 -2.905587E-01  2.566135E-01  3.665617E-01
+    11 H    1.101608E-01  2.982721E-01  3.749391E-06 -2.782788E-03  1.949030E-03
+    12 H   -8.047291E-02  2.972176E-02  1.009990E-01 -1.810016E-01 -2.585537E-01
+    13 H   -3.108443E-01  1.148083E-01 -2.905577E-01  2.566130E-01  3.665613E-01
+    14 H   -1.101667E-01 -2.982729E-01  7.412759E-07 -2.784176E-03  1.950490E-03
+    15 H   -8.047353E-02  2.972255E-02 -1.009988E-01  1.810013E-01  2.585534E-01
+    16 H    2.994012E-01 -1.167714E-01  1.452756E-01  2.231346E-01 -1.654648E-02
+    17 H    1.082003E-01  3.097111E-01 -2.516321E-01 -3.858893E-01  3.542881E-02
+    18 H    1.449681E-02 -8.455322E-02  1.009991E-01  3.144138E-01 -2.747727E-02
+    19 H   -2.993992E-01  1.167738E-01  1.452815E-01  2.231336E-01 -1.654416E-02
+    20 H   -1.082008E-01 -3.097072E-01 -2.516314E-01 -3.858885E-01  3.542848E-02
+    21 H    1.449621E-02 -8.455273E-02 -1.009995E-01 -3.144131E-01  2.747678E-02
+    22 H    3.034240E-01 -1.058755E-01  1.452805E-01 -9.190559E-02  2.040021E-01
+    23 H    1.190917E-01  3.056869E-01  2.516301E-01 -1.653432E-01  3.504649E-01
+    24 H    6.597699E-02  5.483082E-02  1.009989E-01 -1.334122E-01  2.860267E-01
+    25 H   -3.034250E-01  1.058722E-01  1.452800E-01 -9.190478E-02  2.040014E-01
+    26 H   -1.190888E-01 -3.056856E-01  2.516303E-01 -1.653432E-01  3.504648E-01
+    27 H    6.597597E-02  5.483138E-02 -1.009987E-01  1.334121E-01 -2.860265E-01
+
+                  21            22            23            24            25
+     1 C    4.151414E-01  1.211602E-01 -1.165969E-01  1.300233E-01 -4.603778E-09
+     2 C   -2.233537E-07  7.641049E-04  7.941074E-04 -9.429430E-08  4.676662E-08
+     3 C   -1.095964E-07  9.942297E-07 -2.758677E-07 -1.197605E-06 -9.370711E-02
+     4 C   -2.075711E-01 -1.927118E-02 -8.184100E-02 -6.501336E-02  4.699428E-08
+     5 C    3.595239E-01  3.551832E-02  1.412234E-01  1.126065E-01 -2.821693E-07
+     6 C    3.277275E-07  3.295090E-07  9.099611E-08 -2.677949E-07  2.549622E-01
+     7 C   -2.075725E-01  8.104157E-02  2.239849E-02 -6.501264E-02  9.959696E-08
+     8 C   -3.595251E-01  1.397569E-01  4.091309E-02 -1.126053E-01  2.779050E-08
+     9 C   -1.732591E-07 -9.318869E-08 -3.757682E-07 -2.034608E-07 -1.612553E-01
+    10 H   -2.018708E-01 -2.106656E-01  2.027302E-01 -2.036854E-01  1.106921E-01
+    11 H    4.359794E-07  1.668091E-04  1.733337E-04  2.291900E-07  1.163025E-04
+    12 H    1.993524E-01 -3.483481E-01  3.352265E-01 -3.416412E-01  1.653912E-01
+    13 H   -2.018710E-01 -2.106633E-01  2.027296E-01 -2.036882E-01 -1.106921E-01
+    14 H   -1.551337E-07  1.670142E-04  1.733840E-04 -8.375622E-08 -1.165110E-04
+    15 H   -1.993525E-01  3.483446E-01 -3.352255E-01  3.416453E-01  1.653912E-01
+    16 H    1.009349E-01  3.532058E-02  1.418506E-01  1.018463E-01  1.506042E-01
+    17 H   -1.748274E-01 -6.071007E-02 -2.458083E-01 -1.764029E-01 -2.608159E-01
+    18 H    1.993539E-01 -1.161407E-01 -4.692828E-01 -3.416529E-01 -4.500026E-01
+    19 H    1.009382E-01  3.532031E-02  1.418505E-01  1.018465E-01 -1.506045E-01
+    20 H   -1.748268E-01 -6.070955E-02 -2.458084E-01 -1.764035E-01  2.608165E-01
+    21 H   -1.993540E-01  1.161396E-01  4.692826E-01  3.416537E-01 -4.500041E-01
+    22 H    1.009388E-01 -1.403912E-01 -4.073950E-02  1.018449E-01 -9.532597E-02
+    23 H    1.748300E-01 -2.432984E-01 -7.010073E-02  1.764010E-01 -1.649151E-01
+    24 H    1.993565E-01  4.644819E-01  1.340686E-01 -3.416488E-01  2.846126E-01
+    25 H    1.009380E-01 -1.403913E-01 -4.073922E-02  1.018453E-01  9.532632E-02
+    26 H    1.748294E-01 -2.432982E-01 -7.010008E-02  1.764014E-01  1.649152E-01
+    27 H   -1.993559E-01 -4.644815E-01 -1.340675E-01  3.416497E-01  2.846119E-01
+
+                  26            27
+     1 C    2.260816E-08 -2.269052E-08
+     2 C   -3.142131E-08 -7.561684E-08
+     3 C   -2.403049E-01 -1.857971E-01
+     4 C    2.697777E-08  2.733010E-07
+     5 C   -1.566457E-07 -3.568847E-07
+     6 C    3.899737E-02 -1.857996E-01
+     7 C    3.439075E-07  4.514954E-07
+     8 C    5.788641E-07  5.259784E-07
+     9 C    2.013026E-01 -1.858008E-01
+    10 H    2.838615E-01  2.157893E-01
+    11 H   -4.542144E-05  1.925338E-07
+    12 H    4.241332E-01  3.206827E-01
+    13 H   -2.838616E-01 -2.157893E-01
+    14 H    4.563548E-05  2.145914E-08
+    15 H    4.241335E-01  3.206829E-01
+    16 H    2.292560E-02 -1.078966E-01
+    17 H   -3.995561E-02  1.868823E-01
+    18 H   -6.882908E-02  3.206885E-01
+    19 H   -2.292620E-02  1.078954E-01
+    20 H    3.995594E-02 -1.868809E-01
+    21 H   -6.883008E-02  3.206862E-01
+    22 H    1.188271E-01 -1.078979E-01
+    23 H    2.059702E-01 -1.868840E-01
+    24 H   -3.552935E-01  3.206914E-01
+    25 H   -1.188279E-01  1.078963E-01
+    26 H   -2.059724E-01  1.868820E-01
+    27 H   -3.552972E-01  3.206878E-01
+
+ VIB| Frequencies after removal of the rotations and translations
+
+ VIB| Internal  Low frequencies ---
+ VIB|  1.2169294E+01  1.2169367E+01  1.4105739E+01  1.9260474E+01  1.9260503E+01
+ VIB|  2.3210765E+01  2.3223803E+01  2.3223889E+01  2.5615134E+01  2.8125342E+01
+ VIB|  2.8125349E+01  3.3254769E+01  4.2100809E+01  4.2100857E+01  4.5903735E+01
+ VIB|  1.9852083E+02  1.9852086E+02  1.9894305E+02  2.0361023E+02  2.0361034E+02
+ VIB|  2.0617752E+02
+
+ VIB|                        NORMAL MODES - CARTESIAN DISPLACEMENTS
+ VIB|
+ VIB|                         1                    2                    3
+ VIB|Frequency (cm^-1)  7.6562661202E+02    7.6562891493E+02    8.2429422350E+02
+ VIB|Red.Masses (a.u.)  1.0206816094E+00    1.0206817949E+00    1.0464327386E+00
+ VIB|Frc consts (a.u.)  2.2642051584E-02    2.2642191908E-02    2.6907123753E-02
+  ATOM  EL               X     Y     Z       X     Y     Z       X     Y     Z  
+     1  C               0.00 -0.00  0.00   -0.00  0.00 -0.03    0.00  0.00  0.03
+     2  C               0.00  0.00 -0.03   -0.00 -0.00  0.01   -0.00 -0.00  0.03
+     3  C              -0.00 -0.00  0.02    0.00 -0.00  0.02    0.00 -0.00  0.03
+     4  H               0.05  0.44 -0.03   -0.31  0.06  0.18    0.35 -0.00 -0.20
+     5  H              -0.05 -0.44 -0.03    0.31 -0.06  0.18   -0.35  0.00 -0.20
+     6  H               0.29 -0.17  0.17    0.30  0.31 -0.07   -0.18  0.31 -0.20
+     7  H              -0.29  0.17  0.17   -0.30 -0.31 -0.07    0.18 -0.31 -0.20
+     8  H              -0.36 -0.07 -0.14    0.21 -0.34 -0.11   -0.18 -0.31 -0.20
+     9  H               0.36  0.07 -0.14   -0.21  0.34 -0.11    0.18  0.31 -0.20
+
+
+ VIB|                         4                    5                    6
+ VIB|Frequency (cm^-1)  9.6320297945E+02    9.6320368683E+02    1.0573750534E+03
+ VIB|Red.Masses (a.u.)  1.6837505181E+00    1.6837786054E+00    1.4297314414E+00
+ VIB|Frc consts (a.u.)  5.9115970240E-02    5.9117043211E-02    6.0492848147E-02
+  ATOM  EL               X     Y     Z       X     Y     Z       X     Y     Z  
+     1  C               0.17  0.01 -0.00    0.02 -0.11 -0.00   -0.00  0.11 -0.00
+     2  C              -0.03 -0.13  0.00   -0.12  0.09 -0.00   -0.10 -0.06 -0.00
+     3  C              -0.05  0.11 -0.00    0.12  0.11  0.00    0.10 -0.06  0.00
+     4  H               0.17  0.05 -0.00    0.02 -0.53 -0.00   -0.00 -0.40 -0.00
+     5  H               0.17  0.05  0.00    0.02 -0.53  0.00   -0.00 -0.40  0.00
+     6  H              -0.32 -0.30  0.00   -0.34 -0.04 -0.00    0.35  0.20  0.00
+     7  H              -0.32 -0.30 -0.00   -0.34 -0.04  0.00    0.35  0.20  0.00
+     8  H              -0.39  0.30  0.00    0.27  0.03  0.00   -0.35  0.20  0.00
+     9  H              -0.39  0.30 -0.00    0.27  0.03 -0.00   -0.35  0.20 -0.00
+
+
+ VIB|                         7                    8                    9
+ VIB|Frequency (cm^-1)  1.0576719671E+03    1.0576739306E+03    1.1107917456E+03
+ VIB|Red.Masses (a.u.)  2.0802004025E+00    2.0801590540E+00    1.0079400002E+00
+ VIB|Frc consts (a.u.)  8.8064040694E-02    8.8062617187E-02    4.7064279336E-02
+  ATOM  EL               X     Y     Z       X     Y     Z       X     Y     Z  
+     1  C              -0.11  0.05 -0.00   -0.03 -0.22  0.00    0.00  0.00 -0.00
+     2  C               0.17  0.14  0.00   -0.11  0.06 -0.00   -0.00 -0.00  0.00
+     3  C               0.10 -0.15 -0.00    0.18 -0.00 -0.00    0.00 -0.00 -0.00
+     4  H              -0.11 -0.12 -0.00   -0.02  0.52 -0.00   -0.00 -0.41  0.00
+     5  H              -0.11 -0.12  0.00   -0.02  0.52  0.00   -0.00  0.41 -0.00
+     6  H              -0.46 -0.23  0.00    0.08  0.17  0.00    0.35  0.20 -0.00
+     7  H              -0.46 -0.23 -0.00    0.08  0.17 -0.00   -0.35 -0.20 -0.00
+     8  H              -0.38  0.13  0.00   -0.28  0.25 -0.00   -0.35  0.20  0.00
+     9  H              -0.38  0.13 -0.00   -0.28  0.25  0.00    0.35 -0.20 -0.00
+
+
+ VIB|                        10                   11                   12
+ VIB|Frequency (cm^-1)  1.1639470793E+03    1.1639472298E+03    1.2656432133E+03
+ VIB|Red.Masses (a.u.)  1.4741088739E+00    1.4741094339E+00    1.6687075811E+00
+ VIB|Frc consts (a.u.)  7.5576621744E-02    7.5576669999E-02    1.0115661152E-01
+  ATOM  EL               X     Y     Z       X     Y     Z       X     Y     Z  
+     1  C               0.00 -0.00 -0.16    0.00 -0.00 -0.06    0.14  0.00  0.00
+     2  C               0.00  0.00  0.03   -0.00  0.00  0.17   -0.07  0.12 -0.00
+     3  C              -0.00  0.00  0.13    0.00 -0.00 -0.11   -0.07 -0.12 -0.00
+     4  H              -0.38 -0.13  0.10   -0.14  0.36  0.04    0.37 -0.00 -0.13
+     5  H               0.38  0.13  0.10    0.14 -0.36  0.04    0.37 -0.00  0.13
+     6  H              -0.36 -0.13 -0.02   -0.14  0.37 -0.10   -0.19  0.32 -0.13
+     7  H               0.36  0.13 -0.02    0.14 -0.37 -0.10   -0.19  0.32  0.13
+     8  H              -0.37 -0.14 -0.08   -0.13  0.37  0.07   -0.19 -0.32 -0.13
+     9  H               0.37  0.14 -0.08    0.13 -0.37  0.07   -0.19 -0.32  0.13
+
+
+ VIB|                        13                   14                   15
+ VIB|Frequency (cm^-1)  1.4240641343E+03    1.4240649458E+03    1.4869909970E+03
+ VIB|Red.Masses (a.u.)  1.1101281893E+00    1.1101276841E+00    1.9149286347E+00
+ VIB|Frc consts (a.u.)  8.5196876511E-02    8.5196934849E-02    1.6023622925E-01
+  ATOM  EL               X     Y     Z       X     Y     Z       X     Y     Z  
+     1  C               0.05 -0.00 -0.00    0.06  0.00  0.00    0.17 -0.00 -0.00
+     2  C               0.04 -0.07  0.00   -0.00  0.01 -0.00   -0.08  0.14  0.00
+     3  C              -0.02 -0.03  0.00    0.04  0.06 -0.00   -0.08 -0.14 -0.00
+     4  H              -0.27  0.00  0.19   -0.38 -0.00  0.27   -0.28  0.00  0.27
+     5  H              -0.27  0.00 -0.19   -0.38 -0.00 -0.27   -0.28 -0.00 -0.27
+     6  H              -0.23  0.40 -0.33    0.02 -0.04  0.03    0.14 -0.24  0.27
+     7  H              -0.23  0.40  0.33    0.02 -0.04 -0.03    0.14 -0.24 -0.27
+     8  H               0.10  0.17  0.14   -0.21 -0.37 -0.30    0.14  0.24  0.27
+     9  H               0.10  0.17 -0.14   -0.21 -0.37  0.30    0.14  0.24 -0.27
+
+
+ VIB|                        16                   17                   18
+ VIB|Frequency (cm^-1)  3.0923409184E+03    3.0923411325E+03    3.0956276606E+03
+ VIB|Red.Masses (a.u.)  1.0486853378E+00    1.0486853270E+00    1.0570541309E+00
+ VIB|Frc consts (a.u.)  3.7949964596E-01    3.7949969461E-01    3.8334174001E-01
+  ATOM  EL               X     Y     Z       X     Y     Z       X     Y     Z  
+     1  C              -0.04 -0.00 -0.00    0.03 -0.00  0.00    0.04 -0.00 -0.00
+     2  C               0.01 -0.01 -0.00    0.02 -0.04 -0.00   -0.02  0.03 -0.00
+     3  C              -0.02 -0.04  0.00   -0.01 -0.01  0.00   -0.02 -0.03 -0.00
+     4  H               0.21 -0.00  0.36   -0.21 -0.00 -0.34   -0.21  0.00 -0.35
+     5  H               0.21 -0.00 -0.36   -0.21 -0.00  0.34   -0.21 -0.00  0.35
+     6  H              -0.04  0.06  0.12   -0.14  0.25  0.48    0.10 -0.18 -0.35
+     7  H              -0.04  0.06 -0.12   -0.14  0.25 -0.48    0.10 -0.18  0.35
+     8  H               0.14  0.25 -0.47    0.04  0.07 -0.14    0.10  0.18 -0.35
+     9  H               0.14  0.25  0.47    0.04  0.07  0.14    0.10  0.18  0.35
+
+
+ VIB|                        19                   20                   21
+ VIB|Frequency (cm^-1)  3.1317286856E+03    3.1317294996E+03    3.1514105381E+03
+ VIB|Red.Masses (a.u.)  1.1093521226E+00    1.1093521391E+00    1.1135895336E+00
+ VIB|Frc consts (a.u.)  4.1174574911E-01    4.1174596929E-01    4.1852995928E-01
+  ATOM  EL               X     Y     Z       X     Y     Z       X     Y     Z  
+     1  C              -0.00  0.00 -0.03   -0.00  0.00  0.07    0.00 -0.00 -0.06
+     2  C               0.00 -0.00  0.08   -0.00  0.00 -0.01    0.00 -0.00 -0.06
+     3  C               0.00  0.00 -0.05   -0.00 -0.00 -0.06    0.00  0.00 -0.06
+     4  H               0.12  0.00  0.17   -0.30  0.00 -0.44    0.23  0.00  0.34
+     5  H              -0.12 -0.00  0.17    0.30 -0.00 -0.44   -0.23  0.00  0.34
+     6  H               0.16 -0.27 -0.47   -0.02  0.04  0.07   -0.11  0.20  0.34
+     7  H              -0.16  0.27 -0.47    0.02 -0.04  0.07    0.11 -0.20  0.34
+     8  H              -0.10 -0.17  0.30   -0.12 -0.22  0.37   -0.11 -0.20  0.34
+     9  H               0.10  0.17  0.30    0.12  0.22  0.37    0.11  0.20  0.34
+
+
+
+ VIB|                        NORMAL MODES - THERMOCHEMICAL DATA
+ VIB|          [q = gamma only, rigid-rotor harmonic oscillator (RRHO) model]
+
+ VIB|    Symmetry number:                                                      6
+ VIB|    Spin multiplicity:                                                    1
+ VIB|    Number of rotations:                                                  3
+ VIB|    Temperature [K]:                                                 273.15
+ VIB|    Pressure [Pa]:                                                101325.00
+
+ VIB|    Electronic energy (U) [kJ/mol]:                         -25076.76136698
+ VIB|    Zero-point correction [kJ/mol]:                            210.47878430
+ VIB|    Entropy [kJ/(mol K)]:                                        0.23206613
+ VIB|    Enthalpy correction (H-U) [kJ/mol]:                        220.45821386
+ VIB|    Gibbs energy correction [kJ/mol]:                          157.06935013
+ VIB|    Heat capacity [kJ/(mol*K)]:                                  0.04938478
+
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops     4 x     9 x     9               116640       0.0%    100.0%      0.0%     
+ flops     2 x     9 x     9               116640       0.0%    100.0%      0.0%     
+ flops     4 x     2 x     9              1157328       0.0%    100.0%      0.0%     
+ flops     2 x     4 x     9              1157328       0.0%    100.0%      0.0%     
+ flops     2 x     2 x     9              1350216       0.0%    100.0%      0.0%     
+ flops     4 x     4 x     9              1543104       0.0%    100.0%      0.0%     
+ flops     4 x     9 x     4              5184000       0.0%    100.0%      0.0%     
+ flops     4 x     9 x     2              5184000       0.0%    100.0%      0.0%     
+ flops     2 x     9 x     4              5184000       0.0%    100.0%      0.0%     
+ flops     2 x     9 x     2              5184000       0.0%    100.0%      0.0%     
+ flops     9 x     9 x     9              5753268       0.0%    100.0%      0.0%     
+ flops    24 x     9 x    24              8055936       0.0%    100.0%      0.0%     
+ flops     9 x     9 x    24             11384064       0.0%    100.0%      0.0%     
+ flops    24 x     9 x     9             13705200       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                        65.075724E+06       0.0%    100.0%      0.0%
+ flops max/rank                     32.820228E+06       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                             213901       0.0%    100.0%      0.0%
+ number of processed stacks                 22868       0.0%    100.0%      0.0%
+ average stack size                                     0.0       9.4       0.0
+ marketing flops                    69.825912E+06
+ -------------------------------------------------------------------------------
+ # multiplications                           7221
+ max memory usage/rank               1.442615E+09
+ # max total images/rank                        1
+ # max 3D layers                                1
+ # MPI messages exchanged                       0
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast               15                     12.
+ MP_Allreduce        34018                      8.
+ MP_Alltoall         25138                    328.
+ MP_ISend            28644                    256.
+ MP_IRecv            28644                    256.
+ -------------------------------------------------------------------------------
+FFT timer not initialized on every rank. Timing report is not available!
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  2           0           0
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 631
+
+ -------------------------------------------------------------------------------
+ ----                             MULTIGRID INFO                            ----
+ -------------------------------------------------------------------------------
+ total grid count     :          1624              cutoff [a.u.]            1.00
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                3
+ MP_Bcast               27                 388878.
+ MP_Allreduce           46                     73.
+ MP_Sync                 1
+ MP_comm_split           2
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ L. Wittmann, I. Gordiy, M. Friede, B. Helmich-Paris, S. Grimme, A. Hansen, M. 
+ Bursch.
+ Phys. Chem. Chem. Phys. 26, 21379-21394 (2024).
+ Extension of the D3 and D4 London dispersion corrections to the full actinides 
+ series.
+ https://doi.org/10.1039/d4cp01514b
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme.
+ ChemRxiv, (2019).
+ A Robust Non-Self-Consistent Tight-Binding Quantum Chemistry Method for large 
+ Molecules.
+ https://doi.org/10.26434/chemrxiv.8326202.v1
+
+ S. Grimme, C. Bannwarth, P. Shushkov.
+ J. Chem. Theory Comput. 13, 1989 (2017).
+ A Robust and Accurate Tight-Binding Quantum Chemical Method for Structures, 
+ Vibrational Frequencies, and Noncovalent Interactions of Large Molecular 
+ Systems Parametrized for All spd-Block Elements (Z = 1-86).
+ https://doi.org/10.1021/acs.jctc.7b00118
+
+ L. Goerigk, A. Hansen, C. Bauer, S. Ehrlich, A. Najibi, S. Grimme.
+ Phys. Chem. Chem. Phys. 19, 32184-32215 (2017).
+ A look at the density functional theory zoo with the advanced GMTKN55 database 
+ for general main group thermochemistry, kinetics and noncovalent interactions.
+ https://doi.org/10.1039/C7CP04913G
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ S. Grimme, S. Ehrlich, L. Goerigk.
+ J. Comput. Chem. 32, 1456 (2011).
+ Effect of the damping function in dispersion corrected density functional 
+ theory.
+ https://doi.org/10.1002/jcc.21759
+
+ S. Grimme, J. Antony, S. Ehrlich, H. Krieg.
+ J. Chem. Phys. 132, 154104 (2010).
+ A consistent and accurate ab initio parametrization of density functional 
+ dispersion correction (DFT-D) for the 94 elements H-Pu.
+ https://doi.org/10.1063/1.3382344
+
+ T. D. Kühne, M. Krack, F. R. Mohamed, M. Parrinello.
+ Phys. Rev. Lett. 98, 066401 (2007).
+ Efficient and accurate Car-Parrinello-like approach to Born-Oppenheimer 
+ molecular dynamics.
+ https://doi.org/10.1103/PhysRevLett.98.066401
+
+ J. Kolafa.
+ J. Comput. Chem. 25, 335-342 (2004).
+ Time-reversible always stable predictor-corrector method for molecular dynamics 
+ of polarizable molecules.
+ https://doi.org/10.1002/jcc.10385
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 118, 4365-4369 (2003).
+ An efficient orbital transformation method for electronic structure 
+ calculations.
+ https://doi.org/10.1063/1.1543154
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.010    0.010    2.309    2.309
+ vb_anal                              1  2.0    2.114    2.118    2.211    2.212
+ create_force_env                     1  3.0    0.089    0.094    0.089    0.094
+ qs_init_subsys                       1  2.0    0.002    0.002    0.084    0.084
+ qs_dispersion_pairpot_init           1  3.0    0.032    0.059    0.060    0.062
+ mp_bcast_dv_src                      1  4.0    0.028    0.054    0.028    0.054
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-23 01:52:14.960
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                      user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               4192295
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

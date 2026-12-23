@@ -1,0 +1,8 @@
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.93159881785E-02   9.19572975404E+04   9.19573268564E+04
+ ROT|      x              0.394174424288     -0.749260353412     -0.532198690380
+ ROT|      y             -0.071631628212      0.552274874309     -0.830578938480
+ ROT|      z              0.916239833819      0.365515233625      0.164021891560
+ ROT| Number of rotovibrational vectors                                        6

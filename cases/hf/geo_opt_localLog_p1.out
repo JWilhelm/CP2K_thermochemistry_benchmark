@@ -1,0 +1,21 @@
+
+ *** Local logger file of MPI task 1 in communicator 0 ***
+ *** PID      = 4032375
+ *** Hostname = login3
+
+ ===== Routine Calling Stack ===== 
+
+           13 ot_diis_step
+           12 ot_mini
+           11 ot_scf_mini
+           10 qs_scf_loop_do_ot
+            9 qs_scf_new_mos
+            8 scf_env_do_scf_inner_loop
+            7 scf_env_do_scf
+            6 qs_energies
+            5 qs_forces
+            4 cp_eval_at
+            3 geoopt_bfgs
+            2 cp_geo_opt
+            1 CP2K
+ Singular DIIS matrix

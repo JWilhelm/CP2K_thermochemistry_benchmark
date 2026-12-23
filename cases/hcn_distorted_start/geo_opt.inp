@@ -1,0 +1,50 @@
+&GLOBAL
+  PRINT_LEVEL MEDIUM
+  PROJECT geo_opt
+  RUN_TYPE GEO_OPT
+&END GLOBAL
+
+&MOTION
+  &GEO_OPT
+    MAX_ITER 500
+    OPTIMIZER BFGS
+  &END GEO_OPT
+&END MOTION
+
+&FORCE_EVAL
+  METHOD Quickstep
+  &DFT
+    MULTIPLICITY 1
+    # closed shell
+    &QS
+      METHOD xTB
+      &XTB
+        GFN_TYPE 1
+      &END XTB
+    &END QS
+    &SCF
+      EPS_SCF 1.0E-9
+      MAX_SCF 30
+      SCF_GUESS MOPAC
+      &OT
+        MINIMIZER DIIS
+        PRECONDITIONER FULL_SINGLE_INVERSE
+      &END OT
+      &OUTER_SCF
+        EPS_SCF 1.0E-9
+        MAX_SCF 10
+      &END OUTER_SCF
+    &END SCF
+  &END DFT
+  &SUBSYS
+    &CELL
+      ABC [angstrom] 15.0 15.0 15.0
+      PERIODIC NONE
+    &END CELL
+    &COORD
+      H     -0.3907777144     0.1073264149    -0.9790629989
+      C     -0.0214198620    -0.0446069298    -0.0116631119
+      N      0.4459850549    -0.1281560137     1.0142855483
+    &END COORD
+  &END SUBSYS
+&END FORCE_EVAL

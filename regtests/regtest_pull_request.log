@@ -1,0 +1,429 @@
+*************************** Testing started ****************************
+
+----------------------------- Settings ---------------------------------
+MPI ranks:      2
+OpenMP threads: 1
+GPU devices:    0
+Workers:        3
+Timeout [s]:    150
+Work base dir:  /scratch/.../TEST-2026-12-23_01-56-40
+MPI exec:       mpiexec -n {N} --bind-to none
+Smoke test:     False
+Valgrind:       False
+Keepalive:      False
+Flag slow:      False
+Debug:          False
+Binary dir:     /scratch/.../bin
+CP2K data dir:  /scratch/.../data
+VERSION:        psmp
+Flags:          omp,libint,fftw3,libxc,libxc_gpu,parallel,scalapack,spglib,openblas,libwignernj
+------------------------------------------------------------------------
+Copying test files ... done
+Skipping UNIT/nequip_unittest because its requirements are not satisfied.
+Skipping UNIT/gx_ac_unittest because its requirements are not satisfied.
+Skipping QMMM/QS/regtest-mpi because its requirements are not satisfied.
+Skipping QS/regtest-libgint because its requirements are not satisfied.
+Skipping MIMIC/regtest-qmmm because its requirements are not satisfied.
+Skipping TMC/regtest_ana_on_the_fly because its requirements are not satisfied.
+Skipping QS/regtest-cusolver because its requirements are not satisfied.
+Skipping QS/regtest-dlaf because its requirements are not satisfied.
+Skipping QS/regtest-dlaf-2 because its requirements are not satisfied.
+Skipping QS/regtest-openpmd because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-cuda because its requirements are not satisfied.
+Skipping QS/regtest-pexsi because its requirements are not satisfied.
+Skipping Fist/regtest-deepmd because its requirements are not satisfied.
+Skipping Fist/regtest-quip because its requirements are not satisfied.
+Skipping QS/regtest-skala-cuda because its requirements are not satisfied.
+Skipping QS/regtest-ec because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-m1 because its requirements are not satisfied.
+Skipping QS/regtest-gpw-1 because its requirements are not satisfied.
+Skipping SIRIUS/regtest-1 because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-m4 because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-m3 because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gapw-base because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-m2 because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gapw-gth because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-1 because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0 because its requirements are not satisfied.
+Skipping QS/regtest-libxc because its requirements are not satisfied.
+Skipping QS/regtest-gapw because its requirements are not satisfied.
+Skipping QS/regtest-gw-kpoints because its requirements are not satisfied.
+Skipping QS/regtest-dft-vdw-corr-4 because its requirements are not satisfied.
+Skipping QS/regtest-dft-d4-auto-ref because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn1-grad because its requirements are not satisfied.
+Skipping QS/regtest-mp2-grad-1 because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gpw-coords because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gapw-ecp because its requirements are not satisfied.
+Skipping QS/regtest-dft-d3bj-s-ref because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gpw-mol because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn1-periodic because its requirements are not satisfied.
+Skipping QS/regtest-dft-d3-lib-ref because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gpw-mech because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-cdft because its requirements are not satisfied.
+Skipping DFTB/regtest-scc-1-4 because its requirements are not satisfied.
+Skipping xTB/regtest-3-spglib because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-3 because its requirements are not satisfied.
+Skipping QS/regtest-smeagol-2 because its requirements are not satisfied.
+Skipping QS/regtest-dft-d3bj-lib-ref because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-5 because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-2 because its requirements are not satisfied.
+Skipping QS/regtest-skala-native-gapw-ae-kp because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn1 because its requirements are not satisfied.
+Skipping QS/regtest-dft-d3-s-ref because its requirements are not satisfied.
+Skipping QS/regtest-elpa because its requirements are not satisfied.
+Skipping QS/regtest-rpa-sigma because its requirements are not satisfied.
+Skipping QS/regtest-elpa-qr because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-gfn2-4 because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-api because its requirements are not satisfied.
+Skipping QS/regtest-pao-5 because its requirements are not satisfied.
+Skipping LIBTEST/libvori because its requirements are not satisfied.
+Skipping QS/regtest-gapw-lsroks-skala because its requirements are not satisfied.
+Skipping LIBTEST/libbqb because its requirements are not satisfied.
+Skipping xTB/regtest-tblite-ipea1 because its requirements are not satisfied.
+Skipping xTB/regtest-stda because its requirements are not satisfied.
+Skipping QS/regtest-trexio because its requirements are not satisfied.
+Skipping QS/regtest-as-qcschema because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gapw-gth because its requirements are not satisfied.
+Skipping QS/regtest-as-fci because its requirements are not satisfied.
+Skipping QS/regtest-as-ensemble because its requirements are not satisfied.
+Skipping xTB/regtest-gfn0-d because its requirements are not satisfied.
+Skipping Fist/regtest-ace because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gapw-ecp because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gradients because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-api-debug because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gapw-base because its requirements are not satisfied.
+Skipping QS/regtest-rtbse-gxac because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-gpw-nlcc because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-model because its requirements are not satisfied.
+Skipping QS/regtest-gapw-lsroks-gauxc-pbe because its requirements are not satisfied.
+Skipping Fist/regtest-nequip because its requirements are not satisfied.
+Skipping QS/regtest-gauxc-skala because its requirements are not satisfied.
+Skipping QS/regtest-trexio-2 because its requirements are not satisfied.
+Skipping Fist/regtest-allegro because its requirements are not satisfied.
+Skipping QMMM/xTB/regtest-tblite because its requirements are not satisfied.
+Skipping QS/regtest-elpa-2 because its requirements are not satisfied.
+Skipping QS/regtest-eht-guess because its requirements are not satisfied.
+Skipping Fist/regtest-mace because its requirements are not satisfied.
+Skipping Fist/regtest-plumed2 because its requirements are not satisfied.
+Skipping 495 test directories because of --restrictdir.
+Launched 11 test directories and 3 worker...
+
+>>> /scratch/.../TEST-2026-12-23_01-56-40/SE/regtest
+    H2O-MNDO.inp                                                                          -351.4106285           OK (   1.70 sec)
+    c2h4.inp                                                                              -311.7837339           OK (   0.76 sec)
+    ch2o.inp                                                                              -475.5869878           OK (   0.98 sec)
+    ch4.inp                                                                               -180.0547149           OK (   0.98 sec)
+    ch4-restart.inp                                                                       -180.0547149           OK (   0.82 sec)
+    h2o.inp                                                                               -348.5620132           OK (   1.24 sec)
+    h2o_lsd.inp                                                                           -348.5620132           OK (   1.03 sec)
+    h2op.inp                                                                              -325.3545797           OK (   1.08 sec)
+    hcn.inp                                                                               -346.4968612           OK (   0.81 sec)
+    hf.inp                                                                                -499.9850666           OK (   1.20 sec)
+    nh4.inp                                                                               -256.9896545           OK (   0.96 sec)
+    st.inp                                                                                -2068.332963           OK (   0.94 sec)
+    ch4-ot.inp                                                                            -180.0547149           OK (   0.89 sec)
+    h2o_lsd-ot.inp                                                                        -348.5620131           OK (   2.56 sec)
+    O-ROKS.inp                                                                              -316.09952           OK (   1.23 sec)
+    O2-ROKS.inp                                                                           -641.5694794           OK (   0.82 sec)
+    NO2-ROKS.inp                                                                          -746.4119575           OK (   0.80 sec)
+    c2h4_rm1.inp                                                                          -306.7650672           OK (   0.76 sec)
+    h2op_2.inp                                                                             -329.258434           OK (   0.96 sec)
+    h2po4.inp                                                                             -2630.346133           OK (   1.99 sec)
+    geom.inp                                                                              -5484.981313           OK (   2.20 sec)
+    b2h6_pm6.inp                                                                          -191.2693205           OK (   0.75 sec)
+    ch2o_pm6.inp                                                                          -440.2305129           OK (   0.97 sec)
+    hcn_pm6.inp                                                                           -314.5286832           OK (   1.46 sec)
+    H2O-MNDOD.inp                                                                         -351.4106285           OK (   0.87 sec)
+    hcl.inp                                                                               -277.9825332           OK (   0.80 sec)
+    brcl.inp                                                                              -421.7043924           OK (   0.79 sec)
+    sih_x.inp                                                                             -96.26092844           OK (   0.75 sec)
+    sih_y.inp                                                                             -96.26092844           OK (   1.11 sec)
+    tio.inp                                                                               -349.2495412           OK (   0.75 sec)
+    tio_noheader.inp                                                                      -349.2495412           OK (   0.76 sec)
+    H2O-MNDO-si.inp                                                                       -351.4106285           OK (   0.77 sec)
+    H2O-MNDO-si-nc.inp                                                                    -351.4106285           OK (   0.77 sec)
+    h2o_gks.inp                                                                           -312.5023836           OK (   0.96 sec)
+    h2o_gks_p.inp                                                                         -312.5025523           OK (   0.91 sec)
+    h2o_gks_e.inp                                                                         -312.2850627           OK (   1.37 sec)
+    ice-ewald-mol.inp                                                                      -2502.02062           OK (   0.92 sec)
+    ice-ewald-nomol.inp                                                                    -2502.02062           OK (   1.11 sec)
+    ice-ewald-r_cut.inp                                                                   -2502.018523           OK (   1.42 sec)
+    dimer_atprop.inp                                                                      -697.0821151           OK (   1.07 sec)
+    h2o_vib.inp:Vib_freq                                                                   1922.908895           OK (   1.56 sec)
+    h2o_vib.inp:Vib_frc_const                                                             0.1515236085           OK
+<<< /scratch/.../TEST-2026-12-23_01-56-40/SE/regtest (1 of 11) done in 44.56 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-gpw-2-3
+    hcn_ts.inp                                                                           -0.5846764253           OK (   3.73 sec)
+    hcn_ts_r.inp                                                                          0.0841823899           OK (   2.47 sec)
+    hcn_ts_kdimer.inp                                                                    -0.0006648446           OK (   2.29 sec)
+    He-solid-state-dimer.inp                                                             0.05519389503           OK (   2.80 sec)
+    hcn_ts_fix.inp:M007                                                                  -0.0641024791           OK (   4.31 sec)
+    hcn_ts_fix.inp:M063                                                                           1.22           OK
+    hcn_ts_fix.inp:M064                                                                        -0.0003           OK
+    hcn_ts_fix.inp:M065                                                                              -           OK
+    hcn_md.inp                                                                            -16.50121472           OK (   2.84 sec)
+    hcn_meta_coord.inp                                                                    -16.65113632           OK (   3.41 sec)
+    hcn_meta_chaincoord.inp                                                               -16.64019904           OK (   3.15 sec)
+    hcn_meta_chaincoord_kind.inp                                                          -16.64019904           OK (   3.72 sec)
+    H2O_meta_pop.inp                                                                      -17.15519749           OK (   2.65 sec)
+    H2O_meta_langevin.inp                                                                 -17.16840574           OK (   3.39 sec)
+    Au13ico_mtd.inp                                                                       -431.9717102           OK (   9.87 sec)
+    Au12_rmsd_AB_mtd.inp                                                                  -398.6227405           OK (   2.35 sec)
+    Au12_rmsd_A_mtd.inp                                                                   -398.6227683           OK (   2.45 sec)
+<<< /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-gpw-2-3 (2 of 11) done in 49.42 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/Fist/regtest-5-vib
+    wat_freq.inp:Vib_freq                                                                  1736.710173           OK (   0.87 sec)
+    wat_freq.inp:Vib_frc_const                                                            0.1224432947           OK
+    wat_freq_norot.inp                                                                     1736.710173           OK (   0.86 sec)
+    wat_freq_freeze.inp                                                                    -37.5932835           OK (   0.79 sec)
+    wat_mode_sel.inp                                                                                 -           OK (   1.45 sec)
+    wat_mode_sel_range.inp                                                                           -           OK (   0.85 sec)
+    wat_md_vib_init.inp                                                                     167.182361           OK (   0.72 sec)
+    ethene-vib-mode-sel-int.inp                                                              57.938395           OK (   1.08 sec)
+    N3dye_geoopt.inp                                                                      0.5616272415           OK (   5.74 sec)
+    N3dye_vib_bfgs.inp                                                                     1498.469359           OK (   1.55 sec)
+    N3dye_vib_bfgs2.inp                                                                     1721.44939           OK (   1.03 sec)
+    N3dye_vib_inv_atoms.inp                                                                1434.154489           OK (   1.04 sec)
+    N3dye_vib_restart_vec3.inp                                                             1720.504985           OK (   1.20 sec)
+    N3dye_vib_restart_vec2.inp                                                             1434.156631           OK (   0.84 sec)
+    N3dye_vib_restart_vec.inp                                                              1720.504999           OK (   1.68 sec)
+    N3dye_vib_restart_vec4.inp                                                             1720.506967           OK (   0.96 sec)
+    argon_vib_molden_write.inp                                                             33.24541708           OK (   0.78 sec)
+    argon_dimer_molden_read.inp                                                             3.3386e-06           OK (   0.74 sec)
+    N3dye_geoopt_inverse.inp                                                              0.5616271919           OK (   3.59 sec)
+    N3dye_vib_bfgs_inverse.inp                                                             1721.704568           OK (   2.72 sec)
+<<< /scratch/.../TEST-2026-12-23_01-56-40/Fist/regtest-5-vib (3 of 11) done in 28.49 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/Fist/regtest-3
+    silicon_cluster.inp                                                                   -13.98706286           OK (   0.79 sec)
+    silicon_cluster_2.inp                                                                  -14.1634971           OK (   1.08 sec)
+    silicon_cluster_3.inp                                                                 -14.50127167           OK (   0.82 sec)
+    silicon_cluster_4.inp                                                                 -14.55157919           OK (   1.01 sec)
+    silicon_cluster_5.inp                                                                 -14.56592322           OK (   0.93 sec)
+    silicon_cluster_6.inp                                                                 -14.56325081           OK (   0.85 sec)
+    al2o3.inp                                                                             -281.4952845           OK (   1.12 sec)
+    al2o3-res.inp                                                                         -281.5175187           OK (   1.39 sec)
+    nh3_4x6.inp                                                                          -0.6090690347           OK (   0.83 sec)
+    nh3_4x6_npt.inp                                                                      -0.6125676353           OK (   0.90 sec)
+    nh3_dist.inp                                                                         -0.6090687766           OK (   0.83 sec)
+    nh3_dist_npt.inp                                                                     -0.6125675494           OK (   0.80 sec)
+    cu_eam_0.inp                                                                           0.165412608           OK (   0.95 sec)
+    cu_eam_1.inp                                                                          -4.097149918           OK (   0.85 sec)
+    cu_eam_2.inp                                                                          -4.096778366           OK (   1.22 sec)
+    cu_eam_3.inp                                                                        -0.08911861109           OK (   0.95 sec)
+    NaCl.inp                                                                              -75.42718738           OK (   0.97 sec)
+    NaCl-H2O.inp                                                                          -8.480018753           OK (   0.91 sec)
+    water_2_TS.inp                                                                        -0.000702308           OK (   2.09 sec)
+    water_2_TS_CG.inp                                                                    -0.0034700359           OK (   4.83 sec)
+    argon.inp                                                                            -0.0001787063           OK (   0.81 sec)
+    2d_pot.inp                                                                           -0.3565466437           OK (   0.94 sec)
+    ace_ala_nme.inp                                                                      -0.1185297913           OK (   1.34 sec)
+    ace_ala_nme-ambconn.inp                                                              -0.1185297909           OK (   0.89 sec)
+    ace_ala_nme-amber.inp                                                                -0.1090612671           OK (   0.89 sec)
+    amber-kind-collision.inp                                                             -0.1104341876           OK (   1.15 sec)
+    agpt.inp                                                                              -2.920773279           OK (   2.02 sec)
+    flibe_nopol.inp                                                                      0.01126002809           OK (   0.88 sec)
+    fli_nopol_small1.inp                                                                   2.935980451           OK (   0.71 sec)
+    fli_nopol_small2.inp                                                                0.008731955712           OK (   0.73 sec)
+    fli_nopol_small3.inp                                                               3.641354401e-06           OK (   0.79 sec)
+    ch4_no_dihedrals.inp                                                               0.0003547017347           OK (   0.84 sec)
+<<< /scratch/.../TEST-2026-12-23_01-56-40/Fist/regtest-3 (4 of 11) done in 36.14 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/Fist/regtest-opt
+    geo_opt_bfgs.inp                                                                      -35.28242212           OK (   2.06 sec)
+    geo_opt_cg_2pnt.inp                                                                   -35.28242212           OK (   0.83 sec)
+    geo_opt_cg_fit.inp                                                                    -35.28242197           OK (   0.99 sec)
+    geo_opt_cg_gold.inp                                                                   -35.28242198           OK (   1.15 sec)
+    geo_opt_lbfgs.inp                                                                     -35.28242213           OK (   0.77 sec)
+    geo_opt_fire.inp:TextPresent                                                                     -           OK (   0.81 sec)
+    geo_opt_fire.inp:M011                                                              -0.009481671691           OK
+    cell_opt_direct_bfgs.inp                                                               -35.6440842           OK (   1.03 sec)
+    cell_opt_direct_cg_2pnt.inp                                                           -35.64408412           OK (   1.10 sec)
+    cell_opt_direct_cg_gold.inp                                                           -35.64408421           OK (   1.44 sec)
+    cell_opt_direct_lbfgs.inp                                                             -35.64408419           OK (   0.85 sec)
+    cell_opt_fire2.inp:TextPresent                                                                   -           OK (   0.95 sec)
+    cell_opt_fire2.inp:M011                                                             -0.01896334344           OK
+    cell_opt_fire2.inp:Cell_length_a                                                          7.632724           OK
+    cell_opt_fire2.inp:Cell_length_b                                                                18           OK
+    cell_opt_fire2.inp:Cell_length_c                                                                18           OK
+    cs_geo_opt_bfgs.inp                                                                   -34.16577569           OK (   0.87 sec)
+    cs_geo_opt_cg_2pnt.inp                                                                -34.16577572           OK (   0.80 sec)
+    cs_geo_opt_cg_fit.inp                                                                 -34.16577576           OK (   1.02 sec)
+    cs_geo_opt_cg_gold.inp                                                                -34.16577575           OK (   0.97 sec)
+    cs_geo_opt_lbfgs.inp                                                                  -34.16577567           OK (   0.83 sec)
+    cs_cell_opt_direct_bfgs.inp                                                           -34.18739587           OK (   1.04 sec)
+    cs_cell_opt_direct_cg_2pnt.inp                                                        -34.18739587           OK (   1.00 sec)
+    cs_cell_opt_direct_cg_gold.inp                                                        -34.18739586           OK (   1.79 sec)
+    cs_cell_opt_direct_lbfgs.inp                                                          -34.18739587           OK (   1.08 sec)
+    mc_cs_geo_opt_lbfgs.inp                                                               -136.6631049           OK (   0.84 sec)
+    cell_sym_cubic.inp                                                                     -129.122478           OK (   2.19 sec)
+    cell_sym_hexagonal_gamma_120.inp                                                      -129.0520671           OK (   2.28 sec)
+    cell_sym_hexagonal_gamma_60.inp                                                       -129.0520671           OK (   2.77 sec)
+    cell_sym_hexagonal.inp                                                                -129.0520671           OK (   2.47 sec)
+    cell_sym_monoclinic.inp                                                               -129.2863705           OK (   2.69 sec)
+    cell_sym_monoclinic_gamma_ab.inp:M011                                                 -129.2369269           OK (   2.23 sec)
+    cell_sym_monoclinic_gamma_ab.inp:Cell_length_a                                           10.161023           OK
+    cell_sym_monoclinic_gamma_ab.inp:Cell_length_b                                           10.161023           OK
+    cell_sym_none.inp                                                                     -129.2863705           OK (   2.73 sec)
+    cell_sym_orthorhombic.inp                                                             -129.2863705           OK (   1.91 sec)
+    cell_sym_rhombohedral.inp:M011                                                        -129.1224755           OK (   2.33 sec)
+    cell_sym_rhombohedral.inp:Cell_angle_alpha                                               90.001295           OK
+    cell_sym_rhombohedral.inp:Cell_angle_beta                                                90.001295           OK
+    cell_sym_rhombohedral.inp:Cell_angle_gamma                                               90.001295           OK
+    cell_sym_rhombohedral.inp:Cell_length_a                                                  10.366094           OK
+    cell_sym_rhombohedral.inp:Cell_length_b                                                  10.366094           OK
+    cell_sym_rhombohedral.inp:Cell_length_c                                                  10.366094           OK
+    cell_sym_tetragonal_ab.inp                                                            -129.2369285           OK (   2.29 sec)
+    cell_sym_tetragonal_ac.inp                                                            -129.2219521           OK (   1.74 sec)
+    cell_sym_tetragonal_bc.inp                                                            -129.1231839           OK (   1.96 sec)
+    cell_sym_tetragonal.inp                                                               -129.2369285           OK (   2.40 sec)
+    cell_sym_triclinic.inp                                                                -129.2863705           OK (   2.51 sec)
+    cell_opt_constraint_none.inp                                                          -1210.562919           OK (   1.61 sec)
+    cell_opt_constraint_xy.inp:M011                                                       -1210.460826           OK (   1.12 sec)
+    cell_opt_constraint_xy.inp:Cell_length_a                                                      27.5           OK
+    cell_opt_constraint_xy.inp:Cell_length_b                                                      27.5           OK
+    cell_opt_constraint_z.inp:M011                                                        -1210.524637           OK (   1.58 sec)
+    cell_opt_constraint_z.inp:Cell_length_c                                                       27.5           OK
+    cell_opt_constraint_c.inp:M011                                                        -1210.524637           OK (   2.04 sec)
+    cell_opt_constraint_c.inp:Cell_length_c                                                       27.5           OK
+    cell_opt_constraint_ab.inp:M011                                                       -261.4595385           OK (   0.93 sec)
+    cell_opt_constraint_ab.inp:Cell_length_a                                                      16.5           OK
+    cell_opt_constraint_ab.inp:Cell_length_b                                                      16.5           OK
+    cell_opt_constraint_ax_by_cz.inp:M011                                                 -261.4303064           OK (   0.87 sec)
+    cell_opt_constraint_ax_by_cz.inp:Cell_length_a                                                16.5           OK
+    cell_opt_constraint_ax_by_cz.inp:Cell_length_b                                                16.5           OK
+    cell_opt_constraint_ax_by_cz.inp:Cell_length_c                                                16.5           OK
+    cell_opt_constraint_2d.inp:M011                                                      -0.3918972714           OK (   0.74 sec)
+    cell_opt_constraint_2d.inp:Cell_length_c                                                        15           OK
+    cell_opt_constraint_b.inp:M011                                                        -261.4733216           OK (   1.04 sec)
+    cell_opt_constraint_b.inp:Cell_length_b                                                       16.5           OK
+    cell_opt_constraint_comment.inp:M011                                                  -261.4733216           OK (   1.09 sec)
+    cell_opt_constraint_comment.inp:Cell_length_b                                                 16.5           OK
+    cell_opt_constraint_quoted.inp:M011                                                   -261.4733216           OK (   1.00 sec)
+    cell_opt_constraint_quoted.inp:Cell_length_b                                                  16.5           OK
+    cell_opt_constraint_a_keep_angles.inp:M011                                            -261.4733216           OK (   0.89 sec)
+    cell_opt_constraint_a_keep_angles.inp:Cell_length_a                                           16.5           OK
+    cell_opt_constraint_a_keep_angles_rhombo.inp:M011                                     -19.36900671           OK (   0.96 sec)
+    cell_opt_constraint_a_keep_angles_rhombo.inp:Cell_length_a                                7.703891           OK
+    cell_opt_constraint_a_keep_angles_rhombo.inp:Cell_angle_alpha                                   60           OK
+    cell_opt_constraint_z_keep_angles_smoke.inp:M011                                      -77.46655988           OK (   0.88 sec)
+    cell_opt_constraint_z_keep_angles_smoke.inp:Cell_length_c                                       11           OK
+    cell_opt_constraint_z_keep_angles_smoke.inp:Cell_angle_alpha                                    89           OK
+    cell_opt_keep_volume.inp:M011                                                         -16.14279695           OK (   1.40 sec)
+    cell_opt_keep_volume.inp:Cell_volume                                                     142.56483           OK
+    cell_opt_keep_volume_symmetry.inp:M011                                                -16.14279695           OK (   1.05 sec)
+    cell_opt_keep_volume_symmetry.inp:Cell_volume                                            142.56483           OK
+    cell_opt_keep_angles_hexagonal.inp:M011                                               -129.0520671           OK (   2.05 sec)
+    cell_opt_keep_angles_hexagonal.inp:Cell_angle_gamma                                             60           OK
+    cell_opt_constraint_abc.inp:M011                                                      -16.12930963           OK (   2.88 sec)
+    cell_opt_constraint_abc.inp:Cell_volume                                                  142.56483           OK
+    geo_opt_bfgs_inverse.inp                                                              -35.28242212           OK (   1.09 sec)
+    cell_opt_direct_bfgs_inverse.inp                                                       -35.6440842           OK (   1.19 sec)
+    cell_opt_bfgs_inverse_restart_direct.inp                                               -35.6440842           OK (   1.05 sec)
+    cell_opt_bfgs_inverse_vib.inp                                                             499.9973           OK (   0.92 sec)
+    cell_opt_keep_volume_bfgs_part1.inp:M011                                           -0.007040106238           OK (   1.23 sec)
+    cell_opt_keep_volume_bfgs_part1.inp:Cell_volume                                         212.602406           OK
+    cell_opt_keep_volume_bfgs_restart.inp:M011                                         -0.007219342594           OK (   1.05 sec)
+    cell_opt_keep_volume_bfgs_restart.inp:Cell_volume                                       212.602406           OK
+    cell_opt_keep_volume_bfgs_restart.inp:Cell_angle_alpha                                          76           OK
+    cell_opt_keep_volume_bfgs_restart.inp:Cell_angle_beta                                           82           OK
+    cell_opt_keep_volume_bfgs_restart.inp:Cell_angle_gamma                                         105           OK
+    cell_opt_monoclinic_gamma_ab_pin.inp:M011                                           0.003657822258           OK (   0.90 sec)
+    cell_opt_monoclinic_gamma_ab_pin.inp:Cell_length_a                                               6           OK
+    cell_opt_monoclinic_gamma_ab_pin.inp:Cell_length_b                                               6           OK
+    cell_opt_monoclinic_gamma_ab_pin.inp:Cell_length_c                                         7.49431           OK
+    cell_opt_monoclinic_gamma_ab_pin.inp:Cell_angle_gamma                                           90           OK
+<<< /scratch/.../TEST-2026-12-23_01-56-40/Fist/regtest-opt (5 of 11) done in 84.28 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-gpw-2-1
+    H2-vib.inp:Vib_freq                                                                    3855.541352           OK (   2.20 sec)
+    H2-vib.inp:Vib_frc_const                                                              0.5670180137           OK
+    H2-vib_tc.inp                                                                          -4.17728296           OK (   3.21 sec)
+    N2_raman.inp:Vib_freq                                                                  2662.743558           OK (   7.69 sec)
+    N2_raman.inp:Vib_frc_const                                                             3.757278522           OK
+    H2O-2.inp                                                                             -17.14619645           OK (   1.04 sec)
+    H2O-3.inp                                                                             -17.14553123           OK (   1.43 sec)
+    H2O-4.inp                                                                             -17.14677585           OK (   1.53 sec)
+    ZrO.inp                                                                               -62.20561057           OK (   0.89 sec)
+    Ar-12.inp                                                                             -21.04251998           OK (   0.95 sec)
+    Ar-13.inp                                                                             -21.12624106           OK (   1.19 sec)
+<<< /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-gpw-2-1 (6 of 11) done in 20.12 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-gpw-9
+    nlcc-mix.inp                                                                           -18.1053046           OK (   3.30 sec)
+    C2H4_GRRM.inp                                                                         -13.93037233           OK (   0.84 sec)
+    h2o_GRRM.inp:Vib_freq                                                                  1465.610381           OK (   1.54 sec)
+    h2o_GRRM.inp:Vib_frc_const                                                           0.08791981968           OK
+    C2H4_frozen_GRRM.inp                                                                  -13.93037233           OK (   1.05 sec)
+    h2o_frozen_GRRM.inp                                                                    872.2659432           OK (   1.27 sec)
+    C2H4_SCINE.inp                                                                         -13.1433352           OK (   1.20 sec)
+    h2o_SCINE.inp:Vib_freq                                                                 1465.610381           OK (   1.59 sec)
+    h2o_SCINE.inp:Vib_frc_const                                                          0.08791981968           OK
+    h2o_NEWTONX.inp:Vib_freq                                                               1447.325981           OK (   1.20 sec)
+    h2o_NEWTONX.inp:Vib_frc_const                                                        0.08577173782           OK
+    cif_symbol_1st_column.inp                                                             -13.41107059           OK (   0.99 sec)
+    cif_symbol_2nd_column.inp                                                             -13.41107059           OK (   1.13 sec)
+    cif_symbol_missing.inp                                                                -13.41107059           OK (   0.87 sec)
+    read_extxyz_cell.inp                                                                   -16.9411691           OK (   2.43 sec)
+    read_pdb_cell.inp                                                                     -16.94123937           OK (   1.88 sec)
+    read_extxyz_cell_muc.inp                                                              -33.88233823           OK (   4.26 sec)
+    read_extxyz_cell_fallback_muc.inp                                                     -33.88233823           OK (   4.33 sec)
+    H2_rigpw.inp                                                                           -1.18855546           OK (   2.57 sec)
+<<< /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-gpw-9 (7 of 11) done in 30.45 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/xTB/regtest-4
+    H2O-32-xtb-ls-1.inp                                                                   -46.14009597           OK (   1.32 sec)
+    H2O-32-xtb-ls-2.inp                                                                   -46.14955569           OK (   0.92 sec)
+    H2O-32-xtb-ls-3.inp                                                                   -92.31184705           OK (   1.06 sec)
+    H2O-32-xtb-ls-4.inp                                                                   -92.31184593           OK (   1.04 sec)
+    H2O-32-xtb-ls-5.inp                                                                   -92.31184678           OK (   1.53 sec)
+    H2O-32-xtb-ls-6.inp                                                                   -92.31184593           OK (   1.09 sec)
+    H2O-32-xtb-ls-7.inp                                                                   -92.31184676           OK (   0.99 sec)
+    H2O-32-xtb-ls-8.inp                                                                   -92.31184679           OK (   0.94 sec)
+    H2O-xtb-tc2-1.inp                                                                      -92.3118477           OK (   1.07 sec)
+    H2O-xtb-tc2-2.inp                                                                      -92.3118477           OK (   1.16 sec)
+    H2O-32-xtb-trs4.inp                                                                   -46.14955572           OK (   0.91 sec)
+    H2O-32-xtb-trs4-dyn.inp                                                               -46.14955572           OK (   1.27 sec)
+    h2o_vib.inp:Vib_freq                                                                   1465.610381           OK (   1.42 sec)
+    h2o_vib.inp:Vib_frc_const                                                            0.08791981968           OK
+    hcn_nearly_linear.inp                                                                   -3.2910492           OK (   1.58 sec)
+    ch3_radical_vib_tc.inp                                                                 32.93036247           OK (   2.40 sec)
+    nh3_planar_vib_tc.inp                                                                  43.30259076           OK (   3.26 sec)
+    h2o_periodic_vib_tc.inp                                                                21.89669003           OK (   2.30 sec)
+    tmol.inp                                                                              -41.90845661           OK (   1.31 sec)
+<<< /scratch/.../TEST-2026-12-23_01-56-40/xTB/regtest-4 (8 of 11) done in 25.56 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/Fist/regtest-solid-state-dimer
+    double-well.inp:Ssdimer_curvature                                                   -0.01353864837           OK (   3.66 sec)
+    double-well.inp:Ssdimer_joint_force_norm                                           5.023978023e-11           OK
+    double-well.inp:TextPresent                                                                      -           OK
+<<< /scratch/.../TEST-2026-12-23_01-56-40/Fist/regtest-solid-state-dimer (9 of 11) done in 3.66 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-ot-1-vib
+    H2O-VIB-MS-INT-1.inp                                                                    180.503834           OK (   1.23 sec)
+    H2O-VIB-MS-INT-2.inp                                                                    180.503834           OK (   1.42 sec)
+    vib-mixed.inp:Vib_freq                                                                 2160.693995           OK (   2.86 sec)
+    vib-mixed.inp:Vib_frc_const                                                            0.184126893           OK
+    dip-mixed.inp                                                                         -17.24850633           OK (   1.14 sec)
+    vib-int-mixed.inp:Vib_freq                                                             2284.491102           OK (   6.91 sec)
+    vib-int-mixed.inp:Vib_frc_const                                                       0.2069518433           OK
+<<< /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-ot-1-vib (10 of 11) done in 13.57 sec
+>>> /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-stda-force-4
+    h2o_v01.inp:Vib_freq                                                                   402.0024612           OK (   7.58 sec)
+    h2o_v01.inp:Vib_frc_const                                                           0.006556235492           OK
+<<< /scratch/.../TEST-2026-12-23_01-56-40/QS/regtest-stda-force-4 (11 of 11) done in 7.58 sec
+------------------------------- Errors ---------------------------------
+
+
+------------------------------- Timings --------------------------------
+Plot: name="timings", title="Timing Distribution", ylabel="time [s]"
+PlotPoint: name="100th_percentile", plot="timings", label="100th %ile", y=9.87, yerr=0.0
+PlotPoint: name="99th_percentile", plot="timings", label="99th %ile", y=7.49, yerr=0.0
+PlotPoint: name="98th_percentile", plot="timings", label="98th %ile", y=5.48, yerr=0.0
+PlotPoint: name="95th_percentile", plot="timings", label="95th %ile", y=3.68, yerr=0.0
+PlotPoint: name="90th_percentile", plot="timings", label="90th %ile", y=2.82, yerr=0.0
+PlotPoint: name="80th_percentile", plot="timings", label="80th %ile", y=2.24, yerr=0.0
+
+------------------------------- Summary --------------------------------
+Number of FAILED  tests 0
+Number of WRONG   tests 0
+Number of CORRECT tests 275
+Total number of   tests 275
+
+Summary: correct: 275 / 275; 2min
+Status: OK
+
+*************************** Testing ended ******************************

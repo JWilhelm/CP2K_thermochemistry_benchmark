@@ -1,0 +1,59 @@
+&GLOBAL
+  PRINT_LEVEL MEDIUM
+  PROJECT md
+  RUN_TYPE MD
+&END GLOBAL
+
+&MOTION
+  &MD
+    ENSEMBLE NVT
+    STEPS 10
+    TEMPERATURE 300.0
+    TIMESTEP 0.5
+    &THERMOSTAT
+      TYPE NOSE
+      &NOSE
+        TIMECON 100.0
+      &END NOSE
+    &END THERMOSTAT
+  &END MD
+&END MOTION
+
+&FORCE_EVAL
+  METHOD Quickstep
+  &DFT
+    MULTIPLICITY 1
+    # closed shell
+    &QS
+      METHOD xTB
+      &XTB
+        GFN_TYPE 1
+      &END XTB
+    &END QS
+    &SCF
+      EPS_SCF 1.0E-9
+      MAX_SCF 30
+      SCF_GUESS MOPAC
+      &OT
+        MINIMIZER DIIS
+        PRECONDITIONER FULL_SINGLE_INVERSE
+      &END OT
+      &OUTER_SCF
+        EPS_SCF 1.0E-9
+        MAX_SCF 10
+      &END OUTER_SCF
+    &END SCF
+  &END DFT
+  &SUBSYS
+    &CELL
+      ABC [angstrom] 15.0 15.0 15.0
+      PERIODIC NONE
+    &END CELL
+    &COORD
+      H     -0.6535710000     0.1187320000    -1.5212980000
+      C     -0.2362310000     0.0429150000    -0.5498670000
+      C      0.2362310000    -0.0429150000     0.5498670000
+      H      0.6535710000    -0.1187320000     1.5212980000
+    &END COORD
+  &END SUBSYS
+&END FORCE_EVAL

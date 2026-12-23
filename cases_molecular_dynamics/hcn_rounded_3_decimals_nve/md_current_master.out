@@ -1,0 +1,1837 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-23 01:36:49.664
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3995213
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   a959cb8435
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-23 01:17:46
+ CP2K| Program compiled on                                                login4
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/.../build
+ CP2K| Program executable     /scratch/.../build/bin/cp2k.psmp
+ CP2K| Data directory path    /scratch/.../data
+ CP2K| Input file name                                                    md.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                         md
+ GLOBAL| Run type                                                             MD
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             301461156     301461156     301461156     301461156
+ MEMORY| Buffers                   580           580           580           580
+ MEMORY| Cached               62241836      62241836      62241836      62241836
+ MEMORY| Slab                 39722552      39722552      39722552      39722552
+ MEMORY| SReclaimable         33750408      33750408      33750408      33750408
+ MEMORY| MemLikelyFree       387247804     387247804     387247804     387247804
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+ CELL| Volume [angstrom^3]:                                          3375.000000
+ CELL| Vector a [angstrom]:      15.000     0.000     0.000   |a| =    15.000000
+ CELL| Vector b [angstrom]:       0.000    15.000     0.000   |b| =    15.000000
+ CELL| Vector c [angstrom]:       0.000     0.000    15.000   |c| =    15.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                          NONE
+
+ CELL_REF| Volume [angstrom^3]:                                      3375.000000
+ CELL_REF| Vector a [angstrom    15.000     0.000     0.000   |a| =    15.000000
+ CELL_REF| Vector b [angstrom     0.000    15.000     0.000   |b| =    15.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000    15.000   |c| =    15.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                      NONE
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+
+                  #####   #####        #          ####### ######   
+                 #     # #     #      #              #    #     #  
+                 #     # #           #    ##   ##    #    #     #  
+                 #     #  #####     #      ## ##     #    ######   
+                 #   # #       #   #        ###      #    #     #  
+                 #    #  #     #  #        ## ##     #    #     #  
+                  #### #  #####  #        ##   ##    #    ######   
+
+                                   GFN1-xTB 
+                                 Version 1.1                       
+                            J. Hutter and A. Hehn                  
+
+
+ xTB| Parameter file                                             xTB1_parameters
+ xTB| Basis expansion STO-NG                                                   6
+ xTB| Basis expansion STO-NG for Hydrogen                                      4
+ xTB| Repulsive pair potential accuracy                               0.1000E-09
+ xTB| Repulsive enhancement factor                                      0.000000
+ xTB| Halogen interaction potential                                            T
+ xTB| Halogen interaction potential cutoff radius                         20.000
+ xTB| Nonbonded interactions                                                   F
+ xTB| vdW potential type:                                              DFTD3(BJ)
+ xTB| D3 Dispersion: Parameter                                         dftd3.dat
+ xTB| Huckel constants ks kp kd                        1.850     2.250     2.000
+ xTB| Huckel constants ksp k2sh                                  2.080     2.850
+ xTB| Mataga-Nishimoto exponent                                            2.000
+ xTB| Repulsion potential exponent                                         1.500
+ xTB| Coordination number scaling kcn(s) kcn(p) kc     0.006    -0.003    -0.005
+ xTB| Electronegativity scaling                                           -0.007
+ xTB| Halogen potential scaling kxr kx2                          1.300     0.440
+ xTB| SCC mixer:                                                       AUTO
+ xTB| tblite accuracy:                                                 1.000E+00
+ xTB| tblite SCC mixer damping:                                            0.400
+ xTB| tblite SCC mixer iterations:                                           250
+ xTB| tblite SCC mixer memory:                                               250
+ xTB| tblite SCC mixer solver:                                         GVD
+ xTB| tblite SCC mixer omega0:                                         1.000E-02
+ xTB| tblite SCC mixer min weight:                                     1.000E+00
+ xTB| tblite SCC mixer max weight:                                     1.000E+05
+ xTB| tblite SCC mixer weight factor:                                  1.000E-02
+
+
+ vdW POTENTIAL|                                                   Pair Potential
+ vdW POTENTIAL|          DFT-D3 (Version 3.1)
+ vdW POTENTIAL|          Potential Form: S. Grimme et al, JCP 132: 154104 (2010)
+ vdW POTENTIAL|          BJ Damping: S. Grimme et al, JCC 32: 1456 (2011)
+ vdW POTENTIAL|          Cutoff Radius [Bohr]:                             15.00
+ vdW POTENTIAL|          s6 Scaling Factor:                               1.0000
+ vdW POTENTIAL|          a1 Damping Factor:                               0.6300
+ vdW POTENTIAL|          s8 Scaling Factor:                               2.4000
+ vdW POTENTIAL|          a2 Damping Factor:                               5.0000
+ vdW POTENTIAL|          Cutoff for CN calculation:                   0.1000E-05
+
+
+ ATOMIC KIND INFORMATION
+
+  1. Atomic kind: H                                     Number of atoms:       1
+
+     Orbital Basis Set                                           Hydrogen_STO-4G
+
+       Number of orbital shell sets:                                           2
+       Number of orbital shells:                                               2
+       Number of primitive Cartesian functions:                               16
+       Number of Cartesian basis functions:                                    2
+       Number of spherical basis functions:                                    2
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    1s                7.611997       0.185361
+                                                         1.392902       0.237717
+                                                         0.386963       0.186322
+                                                         0.128430       0.044590
+                                                        46.145948       0.000000
+                                                         7.946714       0.000000
+                                                         0.638552       0.000000
+                                                         0.243368       0.000000
+
+                          2       1    1s                7.611997      -0.978537
+                                                         1.392902      -1.254927
+                                                         0.386963      -0.983610
+                                                         0.128430      -0.235393
+                                                        46.145948      -0.812513
+                                                         7.946714      -0.991779
+                                                         0.638552       1.588063
+                                                         0.243368       0.632918
+
+     AE Potential information for                                       Hydrogen
+
+       Description:                                       Bare Coulomb Potential
+                                                              Full atomic charge
+
+       Gaussian exponent of the core charge distribution:              12.500000
+       Electronic configuration (s p d ...):                       1   0   0   0
+
+  2. Atomic kind: C                                     Number of atoms:       1
+
+     Orbital Basis Set                                             Carbon_STO-6G
+
+       Number of orbital shell sets:                                           2
+       Number of orbital shells:                                               2
+       Number of primitive Cartesian functions:                               12
+       Number of Cartesian basis functions:                                    4
+       Number of spherical basis functions:                                    4
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    1s              106.389717      -0.098009
+                                                        19.510792      -0.136761
+                                                         5.482954      -0.131524
+                                                         0.784075       0.198719
+                                                         0.355861       0.184582
+                                                         0.169708       0.032281
+
+                          2       1    2px              19.697346       0.468713
+                                                         5.136667       0.567024
+                                                         1.837949       0.579088
+                                                         0.768298       0.415233
+                                                         0.351318       0.154691
+                                                         0.166091       0.015897
+                          2       1    2py              19.697346       0.468713
+                                                         5.136667       0.567024
+                                                         1.837949       0.579088
+                                                         0.768298       0.415233
+                                                         0.351318       0.154691
+                                                         0.166091       0.015897
+                          2       1    2pz              19.697346       0.468713
+                                                         5.136667       0.567024
+                                                         1.837949       0.579088
+                                                         0.768298       0.415233
+                                                         0.351318       0.154691
+                                                         0.166091       0.015897
+
+     AE Potential information for                                         Carbon
+
+       Description:                                       Bare Coulomb Potential
+                                                             Valence charge only
+
+       Gaussian exponent of the core charge distribution:               3.373250
+       Electronic configuration (s p d ...):                       2   2   0   0
+
+  3. Atomic kind: N                                     Number of atoms:       1
+
+     Orbital Basis Set                                           Nitrogen_STO-6G
+
+       Number of orbital shell sets:                                           2
+       Number of orbital shells:                                               2
+       Number of primitive Cartesian functions:                               12
+       Number of Cartesian basis functions:                                    4
+       Number of spherical basis functions:                                    4
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    1s              116.353660      -0.104816
+                                                        21.338078      -0.146259
+                                                         5.996460      -0.140658
+                                                         0.857507       0.212520
+                                                         0.389189       0.197401
+                                                         0.185602       0.034523
+
+                          2       1    2px              26.217457       0.670094
+                                                         6.836980       0.810644
+                                                         2.446336       0.827891
+                                                         1.022615       0.593637
+                                                         0.467609       0.221154
+                                                         0.221069       0.022728
+                          2       1    2py              26.217457       0.670094
+                                                         6.836980       0.810644
+                                                         2.446336       0.827891
+                                                         1.022615       0.593637
+                                                         0.467609       0.221154
+                                                         0.221069       0.022728
+                          2       1    2pz              26.217457       0.670094
+                                                         6.836980       0.810644
+                                                         2.446336       0.827891
+                                                         1.022615       0.593637
+                                                         0.467609       0.221154
+                                                         0.221069       0.022728
+
+     AE Potential information for                                       Nitrogen
+
+       Description:                                       Bare Coulomb Potential
+                                                             Valence charge only
+
+       Gaussian exponent of the core charge distribution:               3.555556
+       Electronic configuration (s p d ...):                       2   3   0   0
+
+
+ MOLECULE KIND INFORMATION
+
+
+ All atoms are their own molecule, skipping detailed information
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   3
+                             - Atoms:                                          3
+                             - Shell sets:                                     6
+                             - Shells:                                         6
+                             - Primitive Cartesian functions:                 40
+                             - Cartesian basis functions:                     10
+                             - Spherical basis functions:                     10
+
+  Maximum angular momentum of the orbital basis functions:                     1
+
+
+ MODULE QUICKSTEP: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 H     1     -0.421000      0.077000     -0.981000   1.0000   1.0079
+      2    2 C     6      0.000000      0.000000      0.000000   4.0000  12.0107
+      3    3 N     7      0.455000     -0.083000      1.059000   5.0000  14.0067
+
+
+
+ SCF PARAMETERS         Density guess:                                     MOPAC
+                        --------------------------------------------------------
+                        max_scf:                                              30
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-09
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        Outer loop SCF in use 
+                        No variables optimised in outer loop
+                        eps_scf                                         1.00E-09
+                        max_scf                                               10
+                        No outer loop optimization
+                        step_size                                       5.00E-01
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Grid distributed over                                     2 processors
+ PW_GRID| Real space group dimensions                                     2    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                      1.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -7       7                Points:          15
+ PW_GRID|   Bounds   2             -7       7                Points:          15
+ PW_GRID|   Bounds   3             -7       7                Points:          15
+ PW_GRID| Volume element (a.u.^3)   6.748         Volume (a.u.^3)     22775.6292
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                             1687.5        1695        1680
+ PW_GRID|   G-Rays                                 112.5         113         112
+ PW_GRID|   Real Space Points                     1687.5        1800        1575
+
+ POISSON| Solver                                                        PERIODIC
+ POISSON| Periodicity                                                        XYZ
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1             -7       7                Points:          15
+ RS_GRID|   Bounds   2             -7       7                Points:          15
+ RS_GRID|   Bounds   3             -7       7                Points:          15
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                       NVE
+ MD_PAR| Number of time steps                                                 10
+ MD_PAR| Time step [fs]                                                 0.500000
+ MD_PAR| Temperature [K]                                              300.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Print MD information every                                    1 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates          1                                     md-pos-1.xyz
+ MD_PAR| Velocities           1                                     md-vel-1.xyz
+ MD_PAR| Energies             1                                        md-1.ener
+ MD_PAR| Dump                20                                     md-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.03457471414E-03   7.43018478687E+04   7.43018489032E+04
+ ROT|      x              0.393677569798     -0.891746410562      0.223173274137
+ ROT|      y             -0.071842802284     -0.271882261315     -0.959645063418
+ ROT|      z              0.916436895153      0.361757343026     -0.171099508967
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                          3
+ DOF| Number of intramolecular constraints                                     0
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    6
+ DOF| Degrees of freedom                                                       3
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                      300.000000
+ MD_VEL| COM velocity             0.0000000000    -0.0000000000     0.0000000000
+ MD_VEL| COM position             0.4159586792    -0.0758639259     0.9680524701
+ MD_VEL| Angular velocity        -0.3368665643     0.0613537205    -0.7841387892
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.40058596        -5.0713164452 -5.07E+00
+     2 OT DIIS     0.80E-01    0.0     0.27492060        -5.5696459559 -4.98E-01
+     3 OT DIIS     0.80E-01    0.0     0.10551923        -5.7231003172 -1.53E-01
+     4 OT DIIS     0.80E-01    0.0     0.09751501        -5.7484022744 -2.53E-02
+     5 OT DIIS     0.80E-01    0.0     0.15577315        -5.7553574756 -6.96E-03
+     6 OT DIIS     0.80E-01    0.0     0.03530481        -5.7784858405 -2.31E-02
+     7 OT DIIS     0.80E-01    0.0     0.03285969        -5.7807249113 -2.24E-03
+     8 OT DIIS     0.80E-01    0.0     0.00662266        -5.7822317884 -1.51E-03
+     9 OT DIIS     0.80E-01    0.0     0.00294960        -5.7823475826 -1.16E-04
+    10 OT DIIS     0.80E-01    0.0     0.00144161        -5.7823827953 -3.52E-05
+    11 OT DIIS     0.80E-01    0.0     0.00058450        -5.7823970767 -1.43E-05
+    12 OT DIIS     0.80E-01    0.0     0.00028383        -5.7823985621 -1.49E-06
+    13 OT DIIS     0.80E-01    0.0     0.00014371        -5.7823989537 -3.92E-07
+    14 OT DIIS     0.80E-01    0.0     0.00009068        -5.7823990885 -1.35E-07
+    15 OT DIIS     0.80E-01    0.0     0.00004646        -5.7823991559 -6.75E-08
+    16 OT DIIS     0.80E-01    0.0     0.00002339        -5.7823991686 -1.26E-08
+    17 OT DIIS     0.80E-01    0.0     0.00001017        -5.7823991720 -3.41E-09
+    18 OT DIIS     0.80E-01    0.0     0.00000644        -5.7823991725 -5.15E-10
+    19 OT DIIS     0.80E-01    0.0     0.00000377        -5.7823991727 -2.53E-10
+    20 OT DIIS     0.80E-01    0.0     0.00000195        -5.7823991728 -9.42E-11
+    21 OT DIIS     0.80E-01    0.0     0.00000108        -5.7823991729 -2.39E-11
+    22 OT DIIS     0.80E-01    0.0     0.00000050        -5.7823991729 -7.31E-12
+    23 OT DIIS     0.80E-01    0.0     0.00000036        -5.7823991729 -1.06E-12
+    24 OT DIIS     0.80E-01    0.0     0.00000027        -5.7823991729 -5.02E-13
+    25 OT DIIS     0.80E-01    0.0     0.00000015        -5.7823991729 -5.13E-13
+    26 OT DIIS     0.80E-01    0.0     0.00000010        -5.7823991729 -1.27E-13
+    27 OT DIIS     0.80E-01    0.0     0.00000006        -5.7823991729 -5.15E-14
+    28 OT DIIS     0.80E-01    0.0     0.00000004        -5.7823991729 -2.22E-14
+    29 OT DIIS     0.80E-01    0.0     0.00000002        -5.7823991729 -1.33E-14
+    30 OT DIIS     0.80E-01    0.0     0.00000001        -5.7823991729 -1.78E-15
+
+  Leaving inner SCF loop after reaching    30 steps.
+
+
+  Core Hamiltonian energy:                                     -5.90480173270455
+  Repulsive potential energy:                                   0.11083251762612
+  Electronic energy:                                            0.01166982502783
+  DFTB3 3rd order energy:                                       0.00021640410368
+  Dispersion energy:                                           -0.00031618691551
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78239917286243
+
+  outer SCF iter =    1 RMS gradient =   0.13E-07 energy =         -5.7823991729
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     8.5641E-09        -5.7823991729 -3.55E-15
+     2 OT DIIS     0.80E-01    0.0     6.2514E-09        -5.7823991729  3.02E-14
+     3 OT DIIS     0.80E-01    0.0     1.9384E-09        -5.7823991729 -8.88E-16
+     4 OT DIIS     0.80E-01    0.0     6.8209E-10        -5.7823991729  8.88E-16
+
+  *** SCF run converged in     4 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.90480173280357
+  Repulsive potential energy:                                   0.11083251762612
+  Electronic energy:                                            0.01166982510917
+  DFTB3 3rd order energy:                                       0.00021640412139
+  Dispersion energy:                                           -0.00031618691551
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78239917286241
+
+  outer SCF iter =    2 RMS gradient =   0.68E-09 energy =         -5.7823991729
+  outer SCF loop converged in   2 iterations or   34 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.937264                      0.062736
+       2     C          2                 3.810473                      0.189527
+       3     N          3                 5.252263                     -0.252263
+ # Total charge                          10.000000                     -0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782399172862409
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                          -0.578239917286E+01
+ MD_INI| Kinetic energy [hartree]                             0.142506690448E-02
+ MD_INI| Temperature [K]                                              300.000000
+ MD_INI| Cell volume [bohr^3]                                 2.277562921793E+04
+ MD_INI| Cell volume [ang^3]                                  3.375000000000E+03
+ MD_INI| Cell lengths [bohr]      2.83458920E+01  2.83458920E+01  2.83458920E+01
+ MD_INI| Cell lengths [ang]       1.50000000E+01  1.50000000E+01  1.50000000E+01
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+ --------------------------
+ MD STEP:            1 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 0
+
+  B(1) =   1.000000
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00106472        -5.7825042730 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00076665        -5.7825081649 -3.89E-06
+     3 OT DIIS     0.80E-01    0.0     0.00011516        -5.7825124133 -4.25E-06
+     4 OT DIIS     0.80E-01    0.0     0.00007186        -5.7825124829 -6.96E-08
+     5 OT DIIS     0.80E-01    0.0     0.00001914        -5.7825125230 -4.01E-08
+     6 OT DIIS     0.80E-01    0.0     0.00000369        -5.7825125257 -2.67E-09
+     7 OT DIIS     0.80E-01    0.0     0.00000089        -5.7825125258 -9.13E-11
+     8 OT DIIS     0.80E-01    0.0     0.00000015        -5.7825125258 -5.04E-12
+     9 OT DIIS     0.80E-01    0.0     0.00000007        -5.7825125258 -6.57E-14
+    10 OT DIIS     0.80E-01    0.0     0.00000005        -5.7825125258 -1.51E-14
+    11 OT DIIS     0.80E-01    0.0     5.5302E-09        -5.7825125258 -1.60E-14
+    12 OT DIIS     0.80E-01    0.0     2.7375E-10        -5.7825125258  0.00E+00
+
+  *** SCF run converged in    12 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.90671665893389
+  Repulsive potential energy:                                   0.11262712459595
+  Electronic energy:                                            0.01167547616675
+  DFTB3 3rd order energy:                                       0.00021773671652
+  Dispersion energy:                                           -0.00031620432656
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78251252578123
+
+  outer SCF iter =    1 RMS gradient =   0.27E-09 energy =         -5.7825125258
+  outer SCF loop converged in   1 iterations or   12 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.937414                      0.062586
+       2     C          2                 3.810107                      0.189893
+       3     N          3                 5.252480                     -0.252480
+ # Total charge                          10.000000                      0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782512525781229
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000    -0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               1
+ MD| Time [fs]                                                          0.500000
+ MD| Conserved quantity [hartree]                            -0.578097523951E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.317687             0.317687
+ MD| Energy drift per atom [K]          -0.119315584174E+00   0.000000000000E+00
+ MD| Potential energy [hartree]         -0.578251252578E+01  -0.578251252578E+01
+ MD| Kinetic energy [hartree]            0.153728627203E-02   0.153728627203E-02
+ MD| Temperature [K]                             323.624021           323.624021
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ --------------------------
+ MD STEP:            2 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 0
+
+  B(1) =   2.000000
+  B(2) =  -1.000000
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00008680        -5.7825999278 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00005602        -5.7825999520 -2.42E-08
+     3 OT DIIS     0.80E-01    0.0     0.00002362        -5.7825999687 -1.68E-08
+     4 OT DIIS     0.80E-01    0.0     0.00000249        -5.7825999724 -3.64E-09
+     5 OT DIIS     0.80E-01    0.0     0.00000052        -5.7825999724 -4.12E-11
+     6 OT DIIS     0.80E-01    0.0     0.00000014        -5.7825999724 -1.75E-12
+     7 OT DIIS     0.80E-01    0.0     0.00000002        -5.7825999724 -1.32E-13
+     8 OT DIIS     0.80E-01    0.0     7.3949E-09        -5.7825999724 -4.44E-15
+     9 OT DIIS     0.80E-01    0.0     2.5879E-09        -5.7825999724 -1.78E-15
+    10 OT DIIS     0.80E-01    0.0     1.8757E-09        -5.7825999724  8.88E-16
+    11 OT DIIS     0.80E-01    0.0     3.9443E-10        -5.7825999724 -1.78E-15
+
+  *** SCF run converged in    11 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.90891571720305
+  Repulsive potential energy:                                   0.11473290974998
+  Electronic energy:                                            0.01167967717684
+  DFTB3 3rd order energy:                                       0.00021938158275
+  Dispersion energy:                                           -0.00031622373245
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78259997242593
+
+  outer SCF iter =    1 RMS gradient =   0.39E-09 energy =         -5.7825999724
+  outer SCF loop converged in   1 iterations or   11 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.937609                      0.062391
+       2     C          2                 3.809657                      0.190343
+       3     N          3                 5.252734                     -0.252734
+ # Total charge                          10.000000                      0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782599972425933
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000    -0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               2
+ MD| Time [fs]                                                          1.000000
+ MD| Conserved quantity [hartree]                            -0.578097605385E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.058147             0.187917
+ MD| Energy drift per atom [K]          -0.205031898179E+00  -0.102515949089E+00
+ MD| Potential energy [hartree]         -0.578259997243E+01  -0.578255624910E+01
+ MD| Kinetic energy [hartree]            0.162391857352E-02   0.158060242278E-02
+ MD| Temperature [K]                             341.861544           332.742782
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ --------------------------
+ MD STEP:            3 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 1
+
+  B(1) =   2.500000
+  B(2) =  -2.000000
+  B(3) =   0.500000
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00003879        -5.7826482988 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00002561        -5.7826483036 -4.89E-09
+     3 OT DIIS     0.80E-01    0.0     0.00001022        -5.7826483073 -3.68E-09
+     4 OT DIIS     0.80E-01    0.0     0.00000134        -5.7826483080 -6.98E-10
+     5 OT DIIS     0.80E-01    0.0     0.00000023        -5.7826483080 -1.12E-11
+     6 OT DIIS     0.80E-01    0.0     0.00000005        -5.7826483080 -3.30E-13
+     7 OT DIIS     0.80E-01    0.0     0.00000001        -5.7826483080 -1.78E-14
+     8 OT DIIS     0.80E-01    0.0     3.0761E-09        -5.7826483080 -8.88E-16
+     9 OT DIIS     0.80E-01    0.0     1.6119E-09        -5.7826483080  0.00E+00
+    10 OT DIIS     0.80E-01    0.0     1.0025E-09        -5.7826483080  0.00E+00
+    11 OT DIIS     0.80E-01    0.0     2.1091E-10        -5.7826483080 -8.88E-16
+
+  *** SCF run converged in    11 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.91129465777925
+  Repulsive potential energy:                                   0.11705947607543
+  Electronic energy:                                            0.01168182966881
+  DFTB3 3rd order energy:                                       0.00022128789146
+  Dispersion energy:                                           -0.00031624388800
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78264830803155
+
+  outer SCF iter =    1 RMS gradient =   0.21E-09 energy =         -5.7826483080
+  outer SCF loop converged in   1 iterations or   11 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.937846                      0.062154
+       2     C          2                 3.809139                      0.190861
+       3     N          3                 5.253015                     -0.253015
+ # Total charge                          10.000000                      0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782648308031554
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000    -0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               3
+ MD| Time [fs]                                                          1.500000
+ MD| Conserved quantity [hartree]                            -0.578097646983E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.060462             0.145432
+ MD| Energy drift per atom [K]          -0.248816814725E+00  -0.151282904301E+00
+ MD| Potential energy [hartree]         -0.578264830803E+01  -0.578258693541E+01
+ MD| Kinetic energy [hartree]            0.167183820290E-02   0.161101434949E-02
+ MD| Temperature [K]                             351.949413           339.144993
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ --------------------------
+ MD STEP:            4 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 2
+
+  B(1) =   2.800000
+  B(2) =  -2.800000
+  B(3) =   1.200000
+  B(4) =  -0.200000
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00002819        -5.7826506811 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00001924        -5.7826506837 -2.64E-09
+     3 OT DIIS     0.80E-01    0.0     0.00000635        -5.7826506860 -2.27E-09
+     4 OT DIIS     0.80E-01    0.0     0.00000115        -5.7826506862 -2.77E-10
+     5 OT DIIS     0.80E-01    0.0     0.00000022        -5.7826506863 -7.67E-12
+     6 OT DIIS     0.80E-01    0.0     0.00000005        -5.7826506863 -2.87E-13
+     7 OT DIIS     0.80E-01    0.0     7.0866E-09        -5.7826506863 -1.15E-14
+     8 OT DIIS     0.80E-01    0.0     2.0777E-09        -5.7826506863 -1.78E-15
+     9 OT DIIS     0.80E-01    0.0     1.2234E-09        -5.7826506863  0.00E+00
+    10 OT DIIS     0.80E-01    0.0     7.0182E-10        -5.7826506863  0.00E+00
+
+  *** SCF run converged in    10 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.91374183531751
+  Repulsive potential energy:                                   0.11950254901754
+  Electronic energy:                                            0.01168147398322
+  DFTB3 3rd order energy:                                       0.00022338962052
+  Dispersion energy:                                           -0.00031626355836
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78265068625460
+
+  outer SCF iter =    1 RMS gradient =   0.70E-09 energy =         -5.7826506863
+  outer SCF loop converged in   1 iterations or   10 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.938118                      0.061882
+       2     C          2                 3.808572                      0.191428
+       3     N          3                 5.253310                     -0.253310
+ # Total charge                          10.000000                     -0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782650686254604
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               4
+ MD| Time [fs]                                                          2.000000
+ MD| Conserved quantity [hartree]                            -0.578097650213E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.058291             0.123647
+ MD| Energy drift per atom [K]          -0.252217209205E+00  -0.176516480527E+00
+ MD| Potential energy [hartree]         -0.578265068625E+01  -0.578260287312E+01
+ MD| Kinetic energy [hartree]            0.167418412069E-02   0.162680679229E-02
+ MD| Temperature [K]                             352.443267           342.469561
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ --------------------------
+ MD STEP:            5 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00002374        -5.7826064537 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00001673        -5.7826064556 -1.91E-09
+     3 OT DIIS     0.80E-01    0.0     0.00000325        -5.7826064576 -1.91E-09
+     4 OT DIIS     0.80E-01    0.0     0.00000103        -5.7826064576 -6.94E-11
+     5 OT DIIS     0.80E-01    0.0     0.00000020        -5.7826064576 -5.75E-12
+     6 OT DIIS     0.80E-01    0.0     0.00000004        -5.7826064576 -2.49E-13
+     7 OT DIIS     0.80E-01    0.0     5.4655E-09        -5.7826064576 -8.88E-15
+     8 OT DIIS     0.80E-01    0.0     1.4530E-09        -5.7826064576  1.78E-15
+     9 OT DIIS     0.80E-01    0.0     9.6375E-10        -5.7826064576 -1.78E-15
+
+  *** SCF run converged in     9 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.91614338216683
+  Repulsive potential energy:                                   0.12194924581165
+  Electronic energy:                                            0.01167835531890
+  DFTB3 3rd order energy:                                       0.00022560505666
+  Dispersion energy:                                           -0.00031628164813
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78260645762775
+
+  outer SCF iter =    1 RMS gradient =   0.96E-09 energy =         -5.7826064576
+  outer SCF loop converged in   1 iterations or    9 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.938415                      0.061585
+       2     C          2                 3.807979                      0.192021
+       3     N          3                 5.253606                     -0.253606
+ # Total charge                          10.000000                      0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782606457627752
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               5
+ MD| Time [fs]                                                          2.500000
+ MD| Conserved quantity [hartree]                            -0.578097621823E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.052977             0.109513
+ MD| Energy drift per atom [K]          -0.222333495003E+00  -0.185679883422E+00
+ MD| Potential energy [hartree]         -0.578260645763E+01  -0.578260359002E+01
+ MD| Kinetic energy [hartree]            0.163023940245E-02   0.162749331432E-02
+ MD| Temperature [K]                             343.192182           342.614086
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ --------------------------
+ MD STEP:            6 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00002416        -5.7825201673 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00001726        -5.7825201693 -2.00E-09
+     3 OT DIIS     0.80E-01    0.0     0.00000196        -5.7825201714 -2.10E-09
+     4 OT DIIS     0.80E-01    0.0     0.00000051        -5.7825201714 -1.99E-11
+     5 OT DIIS     0.80E-01    0.0     0.00000023        -5.7825201714 -1.31E-12
+     6 OT DIIS     0.80E-01    0.0     0.00000004        -5.7825201714 -3.32E-13
+     7 OT DIIS     0.80E-01    0.0     7.6579E-09        -5.7825201714 -7.99E-15
+     8 OT DIIS     0.80E-01    0.0     1.2448E-09        -5.7825201714 -8.88E-16
+     9 OT DIIS     0.80E-01    0.0     8.2544E-10        -5.7825201714  8.88E-16
+
+  *** SCF run converged in     9 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.91838844377448
+  Repulsive potential energy:                                   0.12428425576948
+  Electronic energy:                                            0.01167247655017
+  DFTB3 3rd order energy:                                       0.00022783735676
+  Dispersion energy:                                           -0.00031629729736
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78252017139543
+
+  outer SCF iter =    1 RMS gradient =   0.83E-09 energy =         -5.7825201714
+  outer SCF loop converged in   1 iterations or    9 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.938725                      0.061275
+       2     C          2                 3.807387                      0.192613
+       3     N          3                 5.253888                     -0.253888
+ # Total charge                          10.000000                      0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782520171395427
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               6
+ MD| Time [fs]                                                          3.000000
+ MD| Conserved quantity [hartree]                            -0.578097568333E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.052924             0.100081
+ MD| Energy drift per atom [K]          -0.166031218212E+00  -0.182405105887E+00
+ MD| Potential energy [hartree]         -0.578252017140E+01  -0.578258968692E+01
+ MD| Kinetic energy [hartree]            0.154448806687E-02   0.161365910641E-02
+ MD| Temperature [K]                             325.140117           339.701757
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ --------------------------
+ MD STEP:            7 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00002717        -5.7824005570 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00001910        -5.7824005595 -2.51E-09
+     3 OT DIIS     0.80E-01    0.0     0.00000302        -5.7824005620 -2.49E-09
+     4 OT DIIS     0.80E-01    0.0     0.00000131        -5.7824005621 -5.31E-11
+     5 OT DIIS     0.80E-01    0.0     0.00000033        -5.7824005621 -9.94E-12
+     6 OT DIIS     0.80E-01    0.0     0.00000004        -5.7824005621 -6.93E-13
+     7 OT DIIS     0.80E-01    0.0     0.00000001        -5.7824005621 -1.15E-14
+     8 OT DIIS     0.80E-01    0.0     9.9337E-10        -5.7824005621 -8.88E-16
+
+  *** SCF run converged in     8 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.92037426494751
+  Repulsive potential energy:                                   0.12639590897560
+  Electronic energy:                                            0.01166412694359
+  DFTB3 3rd order energy:                                       0.00022997688386
+  Dispersion energy:                                           -0.00031630993022
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78240056207468
+
+  outer SCF iter =    1 RMS gradient =   0.99E-09 energy =         -5.7824005621
+  outer SCF loop converged in   1 iterations or    8 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.939034                      0.060966
+       2     C          2                 3.806823                      0.193177
+       3     N          3                 5.254143                     -0.254143
+ # Total charge                          10.000000                     -0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782400562074680
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               7
+ MD| Time [fs]                                                          3.500000
+ MD| Conserved quantity [hartree]                            -0.578097492926E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.047483             0.092567
+ MD| Energy drift per atom [K]          -0.866597724821E-01  -0.168727201115E+00
+ MD| Potential energy [hartree]         -0.578240056207E+01  -0.578256266908E+01
+ MD| Kinetic energy [hartree]            0.142563281026E-02   0.158679820696E-02
+ MD| Temperature [K]                             300.119132           334.047097
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ --------------------------
+ MD STEP:            8 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00003280        -5.7822599755 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00002245        -5.7822599791 -3.59E-09
+     3 OT DIIS     0.80E-01    0.0     0.00000561        -5.7822599823 -3.20E-09
+     4 OT DIIS     0.80E-01    0.0     0.00000152        -5.7822599825 -2.07E-10
+     5 OT DIIS     0.80E-01    0.0     0.00000040        -5.7822599825 -1.40E-11
+     6 OT DIIS     0.80E-01    0.0     0.00000005        -5.7822599825 -1.05E-12
+     7 OT DIIS     0.80E-01    0.0     0.00000001        -5.7822599825 -1.42E-14
+     8 OT DIIS     0.80E-01    0.0     1.4655E-09        -5.7822599825 -2.66E-15
+     9 OT DIIS     0.80E-01    0.0     9.4643E-10        -5.7822599825  8.88E-16
+
+  *** SCF run converged in     9 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.92201092771372
+  Repulsive potential energy:                                   0.12818148000248
+  Electronic energy:                                            0.01165387854543
+  DFTB3 3rd order energy:                                       0.00023190591258
+  Dispersion energy:                                           -0.00031631925473
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78225998250797
+
+  outer SCF iter =    1 RMS gradient =   0.95E-09 energy =         -5.7822599825
+  outer SCF loop converged in   1 iterations or    9 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.939324                      0.060676
+       2     C          2                 3.806319                      0.193681
+       3     N          3                 5.254357                     -0.254357
+ # Total charge                          10.000000                     -0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782259982507965
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               8
+ MD| Time [fs]                                                          4.000000
+ MD| Conserved quantity [hartree]                            -0.578097397156E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.053663             0.087704
+ MD| Energy drift per atom [K]           0.141461478337E-01  -0.145868032496E+00
+ MD| Potential energy [hartree]         -0.578225998251E+01  -0.578252483326E+01
+ MD| Kinetic energy [hartree]            0.128601094475E-02   0.154919979918E-02
+ MD| Temperature [K]                             270.726436           326.132014
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ --------------------------
+ MD STEP:            9 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00003999        -5.7821140227 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00002685        -5.7821140280 -5.28E-09
+     3 OT DIIS     0.80E-01    0.0     0.00000796        -5.7821140323 -4.34E-09
+     4 OT DIIS     0.80E-01    0.0     0.00000161        -5.7821140327 -4.16E-10
+     5 OT DIIS     0.80E-01    0.0     0.00000044        -5.7821140327 -1.59E-11
+     6 OT DIIS     0.80E-01    0.0     0.00000006        -5.7821140327 -1.26E-12
+     7 OT DIIS     0.80E-01    0.0     0.00000001        -5.7821140327 -2.49E-14
+     8 OT DIIS     0.80E-01    0.0     2.2141E-09        -5.7821140327 -2.66E-15
+     9 OT DIIS     0.80E-01    0.0     1.4162E-09        -5.7821140327  1.78E-15
+    10 OT DIIS     0.80E-01    0.0     7.2446E-10        -5.7821140327 -8.88E-16
+
+  *** SCF run converged in    10 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.92322553907829
+  Repulsive potential energy:                                   0.12955178240108
+  Electronic energy:                                            0.01164254327893
+  DFTB3 3rd order energy:                                       0.00023350588139
+  Dispersion energy:                                           -0.00031632522240
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78211403273929
+
+  outer SCF iter =    1 RMS gradient =   0.72E-09 energy =         -5.7821140327
+  outer SCF loop converged in   1 iterations or   10 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.939577                      0.060423
+       2     C          2                 3.805904                      0.194096
+       3     N          3                 5.254519                     -0.254519
+ # Total charge                          10.000000                      0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.782114032739293
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000    -0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               9
+ MD| Time [fs]                                                          4.500000
+ MD| Conserved quantity [hartree]                            -0.578097286368E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.057493             0.084347
+ MD| Energy drift per atom [K]           0.130760392090E+00  -0.115131540876E+00
+ MD| Potential energy [hartree]         -0.578211403274E+01  -0.578247918876E+01
+ MD| Kinetic energy [hartree]            0.114116906341E-02   0.150386305077E-02
+ MD| Temperature [K]                             240.234839           316.587884
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ --------------------------
+ MD STEP:           10 / 10
+ --------------------------
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 10
+ Number of independent orbital functions:                                     10
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_SINGLE_INVERSE : inversion of 
+                                         H + eS - 2*(Sc)(c^T*H*c+const)(Sc)^T
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.08000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.80E-01    0.0     0.00004728        -5.7819805789 -5.78E+00
+     2 OT DIIS     0.80E-01    0.0     0.00003144        -5.7819805862 -7.34E-09
+     3 OT DIIS     0.80E-01    0.0     0.00000991        -5.7819805920 -5.81E-09
+     4 OT DIIS     0.80E-01    0.0     0.00000167        -5.7819805926 -6.39E-10
+     5 OT DIIS     0.80E-01    0.0     0.00000044        -5.7819805927 -1.70E-11
+     6 OT DIIS     0.80E-01    0.0     0.00000008        -5.7819805927 -1.31E-12
+     7 OT DIIS     0.80E-01    0.0     0.00000002        -5.7819805927 -4.26E-14
+     8 OT DIIS     0.80E-01    0.0     2.7617E-09        -5.7819805927 -1.78E-15
+     9 OT DIIS     0.80E-01    0.0     1.7397E-09        -5.7819805927 -8.88E-16
+    10 OT DIIS     0.80E-01    0.0     9.4615E-10        -5.7819805927  0.00E+00
+
+  *** SCF run converged in    10 steps ***
+
+
+  Core Hamiltonian energy:                                     -5.92396566173520
+  Repulsive potential energy:                                   0.13043563647884
+  Electronic energy:                                            0.01163109371211
+  DFTB3 3rd order energy:                                       0.00023466685039
+  Dispersion energy:                                           -0.00031632796376
+  Correction for halogen bonding:                               0.00000000000000
+
+  Total energy:                                                -5.78198059265762
+
+  outer SCF iter =    1 RMS gradient =   0.95E-09 energy =         -5.7819805927
+  outer SCF loop converged in   1 iterations or   10 steps
+
+
+
+ MULLIKEN POPULATION ANALYSIS
+
+  # Atom   Element   Kind        Atomic population                    Net charge
+       1     H          1                 0.939775                      0.060225
+       2     C          2                 3.805605                      0.194395
+       3     N          3                 5.254620                     -0.254620
+ # Total charge                          10.000000                     -0.000000
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -5.781980592657623
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000    -0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                              10
+ MD| Time [fs]                                                          5.000000
+ MD| Conserved quantity [hartree]                            -0.578097174563E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.054657             0.081378
+ MD| Energy drift per atom [K]           0.248443547689E+00  -0.787740320192E-01
+ MD| Potential energy [hartree]         -0.578198059266E+01  -0.578242932915E+01
+ MD| Kinetic energy [hartree]            0.100884702421E-02   0.145436144811E-02
+ MD| Temperature [K]                             212.378876           306.166983
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     615
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops     2 x     5 x     5                 1200       0.0%    100.0%      0.0%     
+ flops     2 x     2 x     5                 6680       0.0%    100.0%      0.0%     
+ flops     4 x     2 x     5                13360       0.0%    100.0%      0.0%     
+ flops     2 x     4 x     5                13360       0.0%    100.0%      0.0%     
+ flops     2 x     5 x     2                14760       0.0%    100.0%      0.0%     
+ flops     4 x     5 x     6                34800       0.0%    100.0%      0.0%     
+ flops     6 x     5 x     4                34800       0.0%    100.0%      0.0%     
+ flops     6 x     5 x     6                52200       0.0%    100.0%      0.0%     
+ flops     4 x     5 x     2                59040       0.0%    100.0%      0.0%     
+ flops     2 x     5 x     4                59040       0.0%    100.0%      0.0%     
+ flops     4 x     4 x     5                80160       0.0%    100.0%      0.0%     
+ flops     5 x     5 x     5               105750       0.0%    100.0%      0.0%     
+ flops     5 x     5 x     4               108800       0.0%    100.0%      0.0%     
+ flops     4 x     5 x     5               135400       0.0%    100.0%      0.0%     
+ flops     5 x     5 x     6               163200       0.0%    100.0%      0.0%     
+ flops     6 x     5 x     5               195900       0.0%    100.0%      0.0%     
+ flops     4 x     5 x     4               259360       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         1.337810E+06       0.0%    100.0%      0.0%
+ flops max/rank                    775.790000E+03       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                               7756       0.0%    100.0%      0.0%
+ number of processed stacks                  7589       0.0%    100.0%      0.0%
+ average stack size                                     0.0       1.0       0.0
+ marketing flops                     1.409250E+06
+ -------------------------------------------------------------------------------
+ # multiplications                           2349
+ max memory usage/rank               1.422877E+09
+ # max total images/rank                        2
+ # max 3D layers                                1
+ # MPI messages exchanged                    4698
+ MPI messages size (bytes):
+  total size                       710.000000E+03
+  min size                           0.000000E+00
+  max size                         400.000000E+00
+  average size                     151.128143E+00
+ MPI breakdown and total messages size (bytes):
+             size <=      128                1315                        0
+       128 < size <=     8192                3383                   710000
+      8192 < size <=    32768                   0                        0
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+
+ *** WARNING in dbcsr_mm.F:301 :: Using a non-square number of MPI ranks ***
+ *** might lead to poor performance. Used ranks: 2 Suggested: 1 4        ***
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast               18                     12.
+ MP_Allreduce        11012                      8.
+ MP_Alltoall          8786                     77.
+ MP_ISend            14760                     71.
+ MP_IRecv            16182                     62.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  1           0           0
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 615
+
+ -------------------------------------------------------------------------------
+ ----                             MULTIGRID INFO                            ----
+ -------------------------------------------------------------------------------
+ total grid count     :          3280              cutoff [a.u.]            1.00
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                2
+ MP_Bcast              376                  38951.
+ MP_Allreduce         4712                     39.
+ MP_Sync                43
+ MP_Alltoall            36                    528.
+ MP_SendRecv            88                     39.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ L. Wittmann, I. Gordiy, M. Friede, B. Helmich-Paris, S. Grimme, A. Hansen, M. 
+ Bursch.
+ Phys. Chem. Chem. Phys. 26, 21379-21394 (2024).
+ Extension of the D3 and D4 London dispersion corrections to the full actinides 
+ series.
+ https://doi.org/10.1039/d4cp01514b
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ P. Pracht, E. Caldeweyher, S. Ehlert, S. Grimme.
+ ChemRxiv, (2019).
+ A Robust Non-Self-Consistent Tight-Binding Quantum Chemistry Method for large 
+ Molecules.
+ https://doi.org/10.26434/chemrxiv.8326202.v1
+
+ S. Grimme, C. Bannwarth, P. Shushkov.
+ J. Chem. Theory Comput. 13, 1989 (2017).
+ A Robust and Accurate Tight-Binding Quantum Chemical Method for Structures, 
+ Vibrational Frequencies, and Noncovalent Interactions of Large Molecular 
+ Systems Parametrized for All spd-Block Elements (Z = 1-86).
+ https://doi.org/10.1021/acs.jctc.7b00118
+
+ L. Goerigk, A. Hansen, C. Bauer, S. Ehrlich, A. Najibi, S. Grimme.
+ Phys. Chem. Chem. Phys. 19, 32184-32215 (2017).
+ A look at the density functional theory zoo with the advanced GMTKN55 database 
+ for general main group thermochemistry, kinetics and noncovalent interactions.
+ https://doi.org/10.1039/C7CP04913G
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ S. Grimme, S. Ehrlich, L. Goerigk.
+ J. Comput. Chem. 32, 1456 (2011).
+ Effect of the damping function in dispersion corrected density functional 
+ theory.
+ https://doi.org/10.1002/jcc.21759
+
+ S. Grimme, J. Antony, S. Ehrlich, H. Krieg.
+ J. Chem. Phys. 132, 154104 (2010).
+ A consistent and accurate ab initio parametrization of density functional 
+ dispersion correction (DFT-D) for the 94 elements H-Pu.
+ https://doi.org/10.1063/1.3382344
+
+ T. D. Kühne, M. Krack, F. R. Mohamed, M. Parrinello.
+ Phys. Rev. Lett. 98, 066401 (2007).
+ Efficient and accurate Car-Parrinello-like approach to Born-Oppenheimer 
+ molecular dynamics.
+ https://doi.org/10.1103/PhysRevLett.98.066401
+
+ J. Kolafa.
+ J. Comput. Chem. 25, 335-342 (2004).
+ Time-reversible always stable predictor-corrector method for molecular dynamics 
+ of polarizable molecules.
+ https://doi.org/10.1002/jcc.10385
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 118, 4365-4369 (2003).
+ An efficient orbital transformation method for electronic structure 
+ calculations.
+ https://doi.org/10.1063/1.1543154
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.006    0.006    0.920    0.920
+ qs_mol_dyn_low                       1  2.0    0.003    0.003    0.818    0.820
+ qs_forces                           11  3.9    0.001    0.001    0.788    0.788
+ qs_energies                         11  4.9    0.001    0.001    0.777    0.777
+ scf_env_do_scf                      11  5.9    0.001    0.001    0.726    0.726
+ scf_env_do_scf_inner_loop          133  6.7    0.005    0.007    0.666    0.667
+ qs_scf_new_mos                     133  7.7    0.003    0.004    0.587    0.588
+ qs_scf_loop_do_ot                  133  8.7    0.001    0.001    0.585    0.585
+ dbcsr_multiply_generic            2349 12.5    0.034    0.035    0.573    0.576
+ velocity_verlet                     10  3.0    0.001    0.001    0.559    0.570
+ ot_scf_mini                        133  9.7    0.002    0.002    0.548    0.548
+ ot_mini                            133 10.7    0.001    0.001    0.376    0.377
+ qs_ot_get_derivative               133 11.7    0.001    0.001    0.309    0.310
+ make_m2s                          4698 13.5    0.018    0.018    0.277    0.280
+ make_images                       4698 14.5    0.039    0.039    0.175    0.179
+ multiply_cannon                   2349 13.5    0.052    0.054    0.140    0.143
+ qs_ot_get_derivative_taylor        104 13.0    0.001    0.001    0.126    0.127
+ qs_init_subsys                       1  2.0    0.002    0.003    0.092    0.092
+ qs_ot_get_p                        145 10.6    0.001    0.001    0.081    0.083
+ qs_ot_get_derivative_diag           29 12.0    0.000    0.000    0.073    0.073
+ qs_ot_get_orbitals                 133 10.7    0.000    0.000    0.066    0.067
+ dbcsr_make_images_dense           3864 14.8    0.011    0.012    0.062    0.066
+ ot_diis_step                       133 11.7    0.004    0.005    0.064    0.064
+ qs_dispersion_pairpot_init           1  3.0    0.032    0.061    0.064    0.064
+ mp_bcast_dv_src                      1  4.0    0.032    0.061    0.032    0.061
+ init_scf_loop                       12  6.8    0.000    0.000    0.058    0.058
+ dbcsr_create_new                 32570 15.0    0.040    0.041    0.055    0.057
+ dbcsr_make_dense_low              7549 15.6    0.017    0.017    0.049    0.056
+ make_images_data                  4698 15.5    0.021    0.022    0.052    0.052
+ qs_ks_update_qs_env                145  7.8    0.001    0.001    0.046    0.047
+ rebuild_ks_matrix                  144  8.5    0.000    0.001    0.045    0.046
+ build_gfn1_xtb_ks_matrix           144  9.5    0.004    0.004    0.045    0.045
+ prepare_preconditioner              12  7.8    0.000    0.000    0.041    0.041
+ calculate_dm_sparse                144  9.7    0.000    0.000    0.040    0.041
+ make_preconditioner                 12  8.8    0.000    0.000    0.041    0.041
+ multiply_cannon_loop              2349 14.5    0.009    0.009    0.037    0.038
+ apply_preconditioner_dbcsr         145 12.8    0.000    0.000    0.037    0.038
+ apply_single                       145 13.8    0.000    0.000    0.037    0.037
+ make_full_single_inverse            12  9.8    0.001    0.001    0.037    0.037
+ qs_ot_p2m_diag                      30 11.0    0.000    0.000    0.035    0.035
+ init_scf_run                        11  5.9    0.000    0.000    0.033    0.033
+ scf_env_initial_rho_setup           11  6.9    0.000    0.000    0.033    0.033
+ make_dense_data                   7549 16.6    0.012    0.016    0.024    0.031
+ dbcsr_complete_redistribute        347 11.9    0.007    0.008    0.030    0.030
+ dbcsr_special_finalize            7047 15.5    0.007    0.008    0.029    0.029
+ wfi_extrapolate                     11  7.9    0.001    0.001    0.029    0.029
+ cp_dbcsr_sm_fm_multiply             56  9.7    0.001    0.001    0.029    0.029
+ dbcsr_finalize                    5276 13.7    0.008    0.009    0.026    0.028
+ dbcsr_iterator_start             30025 15.4    0.019    0.021    0.024    0.027
+ copy_dbcsr_to_fm                   168 10.9    0.001    0.002    0.026    0.027
+ write_mo_set_to_restart            133  7.7    0.006    0.010    0.026    0.026
+ md_write_output                     11  3.9    0.012    0.024    0.013    0.025
+ dbcsr_add_d                       2172 13.0    0.001    0.001    0.022    0.025
+ dbcsr_add_anytype                 2172 14.0    0.005    0.005    0.021    0.024
+ mp_sum_dm                         1024  6.9    0.014    0.024    0.014    0.024
+ dbcsr_data_release              156254 16.0    0.023    0.024    0.023    0.024
+ md_output                           10  3.0    0.000    0.000    0.013    0.024
+ dbcsr_destroy                    31616 14.1    0.016    0.017    0.022    0.023
+ dbcsr_make_dense                  1753 14.0    0.003    0.004    0.021    0.022
+ update_particle_set                 20  4.0    0.000    0.000    0.011    0.022
+ hybrid_alltoall_any               4698 16.5    0.014    0.014    0.020    0.021
+ mp_sum_l                         10986 13.5    0.021    0.021    0.021    0.021
+ dbcsr_iterator_stop              30025 15.4    0.015    0.017    0.019    0.021
+ write_mo_set_low                    12  8.8    0.000    0.000    0.016    0.020
+ make_images_sizes                 4698 15.5    0.002    0.002    0.017    0.019
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 1
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-23 01:36:57.916
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                      user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3995213
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

@@ -1,0 +1,9 @@
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues     -2.52435489671E-29   5.50166630825E+04   5.50166630825E+04
+ ROT|      x              0.000000001274      0.707106781187      0.707106781187
+ ROT|      y              0.000000001274      0.707106781187     -0.707106781187
+ ROT|      z             -1.000000000000      0.000000001802      0.000000000000
+ ROT| Number of rotovibrational vectors                                        5
+ ROT| Linear molecule detected
